@@ -1,0 +1,2468 @@
+openapi: 3.0.3
+info:
+  title: MarketHub API
+  version: 1.0.0
+  description: Full-Stack Marketplace Platform API Documentation
+paths:
+  /api/v1/admin/analytics/:
+    get:
+      operationId: admin_analytics_retrieve
+      description: GET /api/v1/admin/analytics/
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/admin/banners/:
+    get:
+      operationId: admin_banners_retrieve
+      description: CRUD /api/v1/admin/banners/
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+    post:
+      operationId: admin_banners_create
+      description: CRUD /api/v1/admin/banners/
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+    patch:
+      operationId: admin_banners_partial_update
+      description: CRUD /api/v1/admin/banners/
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+    delete:
+      operationId: admin_banners_destroy
+      description: CRUD /api/v1/admin/banners/
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/admin/banners/{banner_id}/:
+    get:
+      operationId: admin_banners_retrieve_2
+      description: CRUD /api/v1/admin/banners/
+      parameters:
+      - in: path
+        name: banner_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+    post:
+      operationId: admin_banners_create_2
+      description: CRUD /api/v1/admin/banners/
+      parameters:
+      - in: path
+        name: banner_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+    patch:
+      operationId: admin_banners_partial_update_2
+      description: CRUD /api/v1/admin/banners/
+      parameters:
+      - in: path
+        name: banner_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+    delete:
+      operationId: admin_banners_destroy_2
+      description: CRUD /api/v1/admin/banners/
+      parameters:
+      - in: path
+        name: banner_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/admin/commission/:
+    get:
+      operationId: admin_commission_retrieve
+      description: GET /api/v1/admin/commission/  |  POST
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+    post:
+      operationId: admin_commission_create
+      description: GET /api/v1/admin/commission/  |  POST
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/admin/disputes/:
+    get:
+      operationId: admin_disputes_retrieve
+      description: GET /api/v1/admin/disputes/  |  GET /api/v1/admin/disputes/<id>/  |  POST
+        resolve
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+    post:
+      operationId: admin_disputes_create
+      description: GET /api/v1/admin/disputes/  |  GET /api/v1/admin/disputes/<id>/  |  POST
+        resolve
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/admin/disputes/{dispute_id}/:
+    get:
+      operationId: admin_disputes_retrieve_2
+      description: GET /api/v1/admin/disputes/  |  GET /api/v1/admin/disputes/<id>/  |  POST
+        resolve
+      parameters:
+      - in: path
+        name: dispute_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+    post:
+      operationId: admin_disputes_create_2
+      description: GET /api/v1/admin/disputes/  |  GET /api/v1/admin/disputes/<id>/  |  POST
+        resolve
+      parameters:
+      - in: path
+        name: dispute_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/admin/kyc/:
+    get:
+      operationId: admin_kyc_retrieve
+      description: GET /api/v1/admin/kyc/  |  POST /api/v1/admin/kyc/<user_id>/
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+    post:
+      operationId: admin_kyc_create
+      description: GET /api/v1/admin/kyc/  |  POST /api/v1/admin/kyc/<user_id>/
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/admin/kyc/{user_id}/:
+    get:
+      operationId: admin_kyc_retrieve_2
+      description: GET /api/v1/admin/kyc/  |  POST /api/v1/admin/kyc/<user_id>/
+      parameters:
+      - in: path
+        name: user_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+    post:
+      operationId: admin_kyc_create_2
+      description: GET /api/v1/admin/kyc/  |  POST /api/v1/admin/kyc/<user_id>/
+      parameters:
+      - in: path
+        name: user_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/admin/moderation/:
+    get:
+      operationId: admin_moderation_retrieve
+      description: GET /api/v1/admin/moderation/  |  POST (approve/remove)
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+    post:
+      operationId: admin_moderation_create
+      description: GET /api/v1/admin/moderation/  |  POST (approve/remove)
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/admin/users/:
+    get:
+      operationId: admin_users_retrieve
+      description: GET /api/v1/admin/users/  |  PATCH /api/v1/admin/users/<user_id>/
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+    patch:
+      operationId: admin_users_partial_update
+      description: GET /api/v1/admin/users/  |  PATCH /api/v1/admin/users/<user_id>/
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/admin/users/{user_id}/:
+    get:
+      operationId: admin_users_retrieve_2
+      description: GET /api/v1/admin/users/  |  PATCH /api/v1/admin/users/<user_id>/
+      parameters:
+      - in: path
+        name: user_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+    patch:
+      operationId: admin_users_partial_update_2
+      description: GET /api/v1/admin/users/  |  PATCH /api/v1/admin/users/<user_id>/
+      parameters:
+      - in: path
+        name: user_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/auth/2fa/disable/:
+    post:
+      operationId: auth_2fa_disable_create
+      description: POST /api/v1/auth/2fa/disable/
+      tags:
+      - auth
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/auth/2fa/enable/:
+    post:
+      operationId: auth_2fa_enable_create
+      description: POST /api/v1/auth/2fa/enable/
+      tags:
+      - auth
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/auth/2fa/verify/:
+    post:
+      operationId: auth_2fa_verify_create
+      description: POST /api/v1/auth/2fa/verify/
+      tags:
+      - auth
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/auth/account/:
+    delete:
+      operationId: auth_account_destroy
+      description: DELETE /api/v1/auth/account/ — GDPR account deletion.
+      tags:
+      - auth
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/auth/addresses/:
+    get:
+      operationId: auth_addresses_list
+      description: GET/POST /api/v1/auth/addresses/
+      parameters:
+      - name: cursor
+        required: false
+        in: query
+        description: The pagination cursor value.
+        schema:
+          type: string
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - auth
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedUserAddressList'
+          description: ''
+    post:
+      operationId: auth_addresses_create
+      description: GET/POST /api/v1/auth/addresses/
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserAddressRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/UserAddressRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/UserAddressRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserAddress'
+          description: ''
+  /api/v1/auth/addresses/{id}/:
+    get:
+      operationId: auth_addresses_retrieve
+      description: GET/PATCH/DELETE /api/v1/auth/addresses/{id}/
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - auth
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserAddress'
+          description: ''
+    put:
+      operationId: auth_addresses_update
+      description: GET/PATCH/DELETE /api/v1/auth/addresses/{id}/
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserAddressRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/UserAddressRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/UserAddressRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserAddress'
+          description: ''
+    patch:
+      operationId: auth_addresses_partial_update
+      description: GET/PATCH/DELETE /api/v1/auth/addresses/{id}/
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedUserAddressRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedUserAddressRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedUserAddressRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserAddress'
+          description: ''
+    delete:
+      operationId: auth_addresses_destroy
+      description: GET/PATCH/DELETE /api/v1/auth/addresses/{id}/
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - auth
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/auth/devices/:
+    post:
+      operationId: auth_devices_create
+      description: POST /api/v1/auth/devices/
+      tags:
+      - auth
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/auth/devices/unregister/:
+    delete:
+      operationId: auth_devices_unregister_destroy
+      description: DELETE /api/v1/auth/devices/
+      tags:
+      - auth
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/auth/kyc/status/:
+    get:
+      operationId: auth_kyc_status_retrieve
+      description: GET /api/v1/seller/kyc/status/
+      tags:
+      - auth
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/auth/kyc/upload/:
+    post:
+      operationId: auth_kyc_upload_create
+      description: POST /api/v1/auth/kyc/upload/
+      tags:
+      - auth
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/auth/login/:
+    post:
+      operationId: auth_login_create
+      description: POST /api/v1/auth/login/
+      tags:
+      - auth
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/v1/auth/logout/:
+    post:
+      operationId: auth_logout_create
+      description: POST /api/v1/auth/logout/
+      tags:
+      - auth
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/auth/me/:
+    get:
+      operationId: auth_me_retrieve
+      description: GET/PATCH /api/v1/auth/me/
+      tags:
+      - auth
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+    patch:
+      operationId: auth_me_partial_update
+      description: GET/PATCH /api/v1/auth/me/
+      tags:
+      - auth
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/auth/password/change/:
+    post:
+      operationId: auth_password_change_create
+      description: POST /api/v1/auth/password/change/
+      tags:
+      - auth
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/auth/password/reset/:
+    post:
+      operationId: auth_password_reset_create
+      description: POST /api/v1/auth/password/reset/
+      tags:
+      - auth
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/v1/auth/password/reset/confirm/:
+    post:
+      operationId: auth_password_reset_confirm_create
+      description: POST /api/v1/auth/password/reset/confirm/
+      tags:
+      - auth
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/v1/auth/register/:
+    post:
+      operationId: auth_register_create
+      description: POST /api/v1/auth/register/
+      tags:
+      - auth
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/v1/auth/token/refresh/:
+    post:
+      operationId: auth_token_refresh_create
+      description: POST /api/v1/auth/token/refresh/
+      tags:
+      - auth
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/v1/auth/verify-email/{token}/:
+    get:
+      operationId: auth_verify_email_retrieve
+      description: GET /api/v1/auth/verify-email/{token}/
+      parameters:
+      - in: path
+        name: token
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - auth
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/v1/cart/:
+    get:
+      operationId: cart_retrieve
+      tags:
+      - cart
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+    delete:
+      operationId: cart_destroy
+      tags:
+      - cart
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /api/v1/cart/items/:
+    post:
+      operationId: cart_items_create
+      description: Add item to cart.
+      tags:
+      - cart
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+    patch:
+      operationId: cart_items_partial_update
+      description: Update cart item quantity.
+      tags:
+      - cart
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+    delete:
+      operationId: cart_items_destroy
+      tags:
+      - cart
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /api/v1/cart/items/{id}/:
+    post:
+      operationId: cart_items_create_2
+      description: Add item to cart.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - cart
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+    patch:
+      operationId: cart_items_partial_update_2
+      description: Update cart item quantity.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - cart
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+    delete:
+      operationId: cart_items_destroy_2
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - cart
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /api/v1/cart/merge/:
+    post:
+      operationId: cart_merge_create
+      description: POST /api/v1/cart/merge/ — merge guest cart into authenticated
+        user cart.
+      tags:
+      - cart
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/categories/:
+    get:
+      operationId: categories_list
+      parameters:
+      - name: cursor
+        required: false
+        in: query
+        description: The pagination cursor value.
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - categories
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedCategoryList'
+          description: ''
+    post:
+      operationId: categories_create
+      tags:
+      - categories
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CategoryWriteRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CategoryWriteRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CategoryWriteRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CategoryWrite'
+          description: ''
+  /api/v1/categories/{id}/:
+    get:
+      operationId: categories_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Category.
+        required: true
+      tags:
+      - categories
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Category'
+          description: ''
+    put:
+      operationId: categories_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Category.
+        required: true
+      tags:
+      - categories
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CategoryWriteRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CategoryWriteRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CategoryWriteRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CategoryWrite'
+          description: ''
+    patch:
+      operationId: categories_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Category.
+        required: true
+      tags:
+      - categories
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedCategoryWriteRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedCategoryWriteRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedCategoryWriteRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CategoryWrite'
+          description: ''
+    delete:
+      operationId: categories_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Category.
+        required: true
+      tags:
+      - categories
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/checkout/:
+    post:
+      operationId: checkout_create
+      description: |-
+        POST /api/v1/orders/
+        Creates a Stripe PaymentIntent BEFORE entering the DB transaction,
+        then atomically locks stock, creates the order, and decrements inventory.
+      tags:
+      - checkout
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/logistics/rates/:
+    post:
+      operationId: logistics_rates_create
+      description: POST /api/v1/logistics/rates/
+      tags:
+      - logistics
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/v1/logistics/webhook/{courier}/:
+    post:
+      operationId: logistics_webhook_create
+      description: POST /api/v1/logistics/webhook/<courier>/
+      parameters:
+      - in: path
+        name: courier
+        schema:
+          type: string
+        required: true
+      tags:
+      - logistics
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/v1/notifications/:
+    get:
+      operationId: notifications_retrieve
+      description: GET /api/v1/notifications/?unread=true
+      tags:
+      - notifications
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/notifications/{id}/read/:
+    patch:
+      operationId: notifications_read_partial_update
+      description: PATCH /api/v1/notifications/<id>/read/
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - notifications
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/notifications/read-all/:
+    post:
+      operationId: notifications_read_all_create
+      description: POST /api/v1/notifications/read-all/
+      tags:
+      - notifications
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/orders/:
+    get:
+      operationId: orders_retrieve
+      description: GET /api/v1/orders/ and GET /api/v1/orders/<id>/
+      tags:
+      - orders
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/orders/{order_id}/invoice/:
+    get:
+      operationId: orders_invoice_retrieve
+      parameters:
+      - in: path
+        name: order_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - orders
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/orders/{id}/:
+    get:
+      operationId: orders_retrieve_2
+      description: GET /api/v1/orders/ and GET /api/v1/orders/<id>/
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - orders
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/orders/{id}/cancel/:
+    post:
+      operationId: orders_cancel_create
+      description: POST /api/v1/orders/<id>/cancel/
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - orders
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/orders/{id}/return/:
+    post:
+      operationId: orders_return_create
+      description: POST /api/v1/orders/<id>/return/
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - orders
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/orders/{id}/status/:
+    patch:
+      operationId: orders_status_partial_update
+      description: PATCH /api/v1/orders/<id>/status/
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - orders
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/orders/batch-confirm/:
+    post:
+      operationId: orders_batch_confirm_create
+      description: POST /api/v1/orders/batch-confirm/ — FR-SELL-014.
+      tags:
+      - orders
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/payments/coupons/validate/:
+    post:
+      operationId: payments_coupons_validate_create
+      description: POST /api/v1/payments/coupons/validate/
+      tags:
+      - payments
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/v1/payments/methods/:
+    get:
+      operationId: payments_methods_retrieve
+      description: |-
+        GET  /api/v1/payments/methods/        — list saved methods
+        POST /api/v1/payments/methods/        — attach new Stripe PaymentMethod
+      tags:
+      - payments
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+    post:
+      operationId: payments_methods_create
+      description: |-
+        GET  /api/v1/payments/methods/        — list saved methods
+        POST /api/v1/payments/methods/        — attach new Stripe PaymentMethod
+      tags:
+      - payments
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/payments/methods/{id}/:
+    patch:
+      operationId: payments_methods_partial_update
+      description: Set this method as default.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - payments
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+    delete:
+      operationId: payments_methods_destroy
+      description: |-
+        DELETE /api/v1/payments/methods/<id>/         — detach and delete
+        PATCH  /api/v1/payments/methods/<id>/default/ — set as default
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - payments
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/payments/methods/{id}/default/:
+    patch:
+      operationId: payments_methods_default_partial_update
+      description: Set this method as default.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - payments
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+    delete:
+      operationId: payments_methods_default_destroy
+      description: |-
+        DELETE /api/v1/payments/methods/<id>/         — detach and delete
+        PATCH  /api/v1/payments/methods/<id>/default/ — set as default
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - payments
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/payments/webhook/paypal/:
+    post:
+      operationId: payments_webhook_paypal_create
+      tags:
+      - payments
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/v1/payments/webhook/stripe/:
+    post:
+      operationId: payments_webhook_stripe_create
+      tags:
+      - payments
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/v1/products/:
+    get:
+      operationId: products_list
+      parameters:
+      - in: query
+        name: brand
+        schema:
+          type: string
+      - in: query
+        name: category
+        schema:
+          type: integer
+      - in: query
+        name: category_slug
+        schema:
+          type: string
+      - in: query
+        name: currency
+        schema:
+          type: string
+      - name: cursor
+        required: false
+        in: query
+        description: The pagination cursor value.
+        schema:
+          type: string
+      - in: query
+        name: discount
+        schema:
+          type: boolean
+      - in: query
+        name: in_stock
+        schema:
+          type: boolean
+      - in: query
+        name: max_price
+        schema:
+          type: number
+      - in: query
+        name: min_price
+        schema:
+          type: number
+      - in: query
+        name: min_rating
+        schema:
+          type: number
+      - in: query
+        name: on_sale
+        schema:
+          type: boolean
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      - in: query
+        name: seller
+        schema:
+          type: string
+          format: uuid
+      - in: query
+        name: shipping_location
+        schema:
+          type: string
+      tags:
+      - products
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedProductListList'
+          description: ''
+    post:
+      operationId: products_create
+      tags:
+      - products
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductWriteRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ProductWriteRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ProductWriteRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductWrite'
+          description: ''
+  /api/v1/products/{id}/:
+    get:
+      operationId: products_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this Product.
+        required: true
+      tags:
+      - products
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductDetail'
+          description: ''
+    put:
+      operationId: products_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this Product.
+        required: true
+      tags:
+      - products
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductWriteRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ProductWriteRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ProductWriteRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductWrite'
+          description: ''
+    patch:
+      operationId: products_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this Product.
+        required: true
+      tags:
+      - products
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedProductWriteRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedProductWriteRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedProductWriteRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductWrite'
+          description: ''
+    delete:
+      operationId: products_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this Product.
+        required: true
+      tags:
+      - products
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/products/{id}/clone/:
+    post:
+      operationId: products_clone_create
+      description: 'FR-SELL-007: Duplicate a product listing.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this Product.
+        required: true
+      tags:
+      - products
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductWriteRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ProductWriteRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ProductWriteRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductWrite'
+          description: ''
+  /api/v1/products/{id}/images/:
+    post:
+      operationId: products_images_create
+      description: Upload product images (max 10). Celery converts to WebP.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this Product.
+        required: true
+      tags:
+      - products
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ProductWriteRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductWrite'
+          description: ''
+  /api/v1/products/{product_id}/reviews/:
+    get:
+      operationId: products_reviews_retrieve
+      description: |-
+        GET  /api/v1/products/<product_id>/reviews/ — paginated list (public)
+        POST /api/v1/products/<product_id>/reviews/ — create (buyer, post-delivery only)
+      parameters:
+      - in: path
+        name: product_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - products
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+    post:
+      operationId: products_reviews_create
+      description: |-
+        GET  /api/v1/products/<product_id>/reviews/ — paginated list (public)
+        POST /api/v1/products/<product_id>/reviews/ — create (buyer, post-delivery only)
+      parameters:
+      - in: path
+        name: product_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - products
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/products/bulk_upload/:
+    post:
+      operationId: products_bulk_upload_create
+      description: CSV bulk product upload.
+      tags:
+      - products
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ProductWriteRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductWrite'
+          description: ''
+  /api/v1/products/compare/:
+    get:
+      operationId: products_compare_retrieve
+      description: |-
+        GET /api/v1/products/compare/?ids=<uuid>,<uuid>,<uuid>,<uuid>
+        Returns up to 4 products with full attribute comparison data.
+        Response shape matches SRS §4.3.1 FR-BUY-006.
+      tags:
+      - products
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/v1/products/search/:
+    get:
+      operationId: products_search_retrieve
+      description: Advanced FTS search with ranking.
+      tags:
+      - products
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductWrite'
+          description: ''
+  /api/v1/reviews/{review_id}/flag/:
+    post:
+      operationId: reviews_flag_create
+      description: |-
+        POST /api/v1/reviews/<review_id>/flag/
+        FIX 13: Rate-limited (max 10 flags per user per hour).
+                 Sellers cannot flag reviews on their own products.
+      parameters:
+      - in: path
+        name: review_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - reviews
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/reviews/{review_id}/reply/:
+    post:
+      operationId: reviews_reply_create
+      description: POST /api/v1/reviews/<review_id>/reply/ — seller replies once
+      parameters:
+      - in: path
+        name: review_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - reviews
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/reviews/{review_id}/vote/:
+    post:
+      operationId: reviews_vote_create
+      description: POST /api/v1/reviews/<review_id>/vote/
+      parameters:
+      - in: path
+        name: review_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - reviews
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/seller/analytics/:
+    get:
+      operationId: seller_analytics_retrieve
+      description: |-
+        GET /api/v1/seller/analytics/
+        Query params: start_date, end_date, format=csv|pdf
+        Returns daily revenue breakdown. Exportable as CSV or PDF.
+      tags:
+      - seller
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/seller/dashboard/:
+    get:
+      operationId: seller_dashboard_retrieve
+      description: |-
+        GET /api/v1/seller/dashboard/
+        Returns revenue metrics, order counts, top 5 products, low-stock alerts.
+      tags:
+      - seller
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/seller/heatmap/:
+    get:
+      operationId: seller_heatmap_retrieve
+      description: |-
+        GET /api/v1/seller/heatmap/
+        Optional ?category_id=<int> to filter by product category.
+
+        Response:
+        {
+          "by_city":    [{"city": "Lahore", "country": "Pakistan", "orders": 42}, ...],
+          "by_country": [{"country": "Pakistan", "orders": 120}, ...],
+          "total_orders": 165
+        }
+      tags:
+      - seller
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/seller/inventory/:
+    get:
+      operationId: seller_inventory_retrieve
+      description: |-
+        GET /api/v1/seller/inventory/
+        Query params: low_stock=true
+        Lists all seller products with stock levels.
+      tags:
+      - seller
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/seller/kyc/status/:
+    get:
+      operationId: seller_kyc_status_retrieve
+      description: |-
+        GET /api/v1/seller/kyc/status/
+        Returns current KYC status and, if approved, a 15-min signed URL.
+      tags:
+      - seller
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/seller/kyc/upload/:
+    post:
+      operationId: seller_kyc_upload_create
+      description: |-
+        POST /api/v1/seller/kyc/upload/
+        Upload KYC document to S3 private bucket (async, encrypted — same path as users/views.py).
+      tags:
+      - seller
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/seller/payouts/:
+    get:
+      operationId: seller_payouts_retrieve
+      tags:
+      - seller
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/seller/shipments/:
+    post:
+      operationId: seller_shipments_create
+      description: |-
+        POST /api/v1/seller/shipments/
+        Generates waybill via logistics adapter.
+        Delegated to logistics app — kept here for seller-facing URL.
+      tags:
+      - seller
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+components:
+  schemas:
+    Category:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 200
+        slug:
+          type: string
+          maxLength: 250
+          pattern: ^[-a-zA-Z0-9_]+$
+        level:
+          type: integer
+        icon_url:
+          type: string
+          format: uri
+          maxLength: 200
+        display_order:
+          type: integer
+        is_active:
+          type: boolean
+        children:
+          type: string
+          readOnly: true
+      required:
+      - children
+      - id
+      - name
+    CategoryWrite:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 200
+        parent:
+          type: integer
+          nullable: true
+        icon_url:
+          type: string
+          format: uri
+          maxLength: 200
+        display_order:
+          type: integer
+        is_active:
+          type: boolean
+      required:
+      - name
+      - parent
+    CategoryWriteRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        parent:
+          type: integer
+          nullable: true
+        icon_url:
+          type: string
+          format: uri
+          maxLength: 200
+        display_order:
+          type: integer
+        is_active:
+          type: boolean
+      required:
+      - name
+      - parent
+    CurrencyEnum:
+      enum:
+      - PKR
+      - USD
+      - EUR
+      - GBP
+      - AED
+      - SAR
+      - MYR
+      type: string
+      description: |-
+        * `PKR` - Pakistani Rupee
+        * `USD` - US Dollar
+        * `EUR` - Euro
+        * `GBP` - British Pound
+        * `AED` - UAE Dirham
+        * `SAR` - Saudi Riyal
+        * `MYR` - Malaysian Ringgit
+    PaginatedCategoryList:
+      type: object
+      properties:
+        next:
+          type: string
+          nullable: true
+        previous:
+          type: string
+          nullable: true
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Category'
+    PaginatedProductListList:
+      type: object
+      properties:
+        next:
+          type: string
+          nullable: true
+        previous:
+          type: string
+          nullable: true
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProductList'
+    PaginatedUserAddressList:
+      type: object
+      properties:
+        next:
+          type: string
+          nullable: true
+        previous:
+          type: string
+          nullable: true
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/UserAddress'
+    PatchedCategoryWriteRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        parent:
+          type: integer
+          nullable: true
+        icon_url:
+          type: string
+          format: uri
+          maxLength: 200
+        display_order:
+          type: integer
+        is_active:
+          type: boolean
+    PatchedProductWriteRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 500
+        description:
+          type: string
+        category:
+          type: integer
+          nullable: true
+        price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+        currency:
+          $ref: '#/components/schemas/CurrencyEnum'
+        compare_at_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+          nullable: true
+        discount_pct:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+        sale_start:
+          type: string
+          format: date-time
+          nullable: true
+        sale_end:
+          type: string
+          format: date-time
+          nullable: true
+        stock:
+          type: integer
+        weight_kg:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,3})?$
+        length_cm:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
+        width_cm:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
+        height_cm:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
+        is_active:
+          type: boolean
+    PatchedUserAddressRequest:
+      type: object
+      description: User address book serializer.
+      properties:
+        label:
+          type: string
+          minLength: 1
+          maxLength: 50
+        street:
+          type: string
+          minLength: 1
+        city:
+          type: string
+          minLength: 1
+          maxLength: 100
+        state:
+          type: string
+          minLength: 1
+          maxLength: 100
+        country:
+          type: string
+          minLength: 1
+          maxLength: 100
+        postal_code:
+          type: string
+          minLength: 1
+          maxLength: 20
+        is_default:
+          type: boolean
+    ProductDetail:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        title:
+          type: string
+          maxLength: 500
+        description:
+          type: string
+        price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+        current_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+          readOnly: true
+        currency:
+          $ref: '#/components/schemas/CurrencyEnum'
+        compare_at_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+          nullable: true
+        discount_pct:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+        is_on_sale:
+          type: boolean
+          readOnly: true
+        sale_start:
+          type: string
+          format: date-time
+          nullable: true
+        sale_end:
+          type: string
+          format: date-time
+          nullable: true
+        stock:
+          type: integer
+        is_active:
+          type: boolean
+        weight_kg:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,3})?$
+        length_cm:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
+        width_cm:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
+        height_cm:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
+        view_count:
+          type: integer
+        images:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProductImage'
+          readOnly: true
+        variants:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProductVariant'
+          readOnly: true
+        seller_id:
+          type: string
+          readOnly: true
+        seller_name:
+          type: string
+          readOnly: true
+        category:
+          type: integer
+          nullable: true
+        category_name:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - category_name
+      - created_at
+      - current_price
+      - id
+      - images
+      - is_on_sale
+      - price
+      - seller_id
+      - seller_name
+      - title
+      - updated_at
+      - variants
+    ProductImage:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        url:
+          type: string
+          maxLength: 500
+        cdn_url:
+          type: string
+          format: uri
+          maxLength: 200
+        is_primary:
+          type: boolean
+        display_order:
+          type: integer
+      required:
+      - id
+      - url
+    ProductList:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        title:
+          type: string
+          maxLength: 500
+        price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+        current_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+          readOnly: true
+        currency:
+          $ref: '#/components/schemas/CurrencyEnum'
+        discount_pct:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+        is_on_sale:
+          type: boolean
+          readOnly: true
+        stock:
+          type: integer
+        is_active:
+          type: boolean
+        primary_image:
+          type: string
+          readOnly: true
+        category:
+          type: integer
+          nullable: true
+        category_name:
+          type: string
+          readOnly: true
+        view_count:
+          type: integer
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - category_name
+      - created_at
+      - current_price
+      - id
+      - is_on_sale
+      - price
+      - primary_image
+      - title
+    ProductVariant:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        sku:
+          type: string
+          maxLength: 100
+        attributes: {}
+        stock:
+          type: integer
+        price_override:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+          nullable: true
+        effective_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+          readOnly: true
+        is_active:
+          type: boolean
+      required:
+      - effective_price
+      - id
+      - sku
+    ProductWrite:
+      type: object
+      properties:
+        title:
+          type: string
+          maxLength: 500
+        description:
+          type: string
+        category:
+          type: integer
+          nullable: true
+        price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+        currency:
+          $ref: '#/components/schemas/CurrencyEnum'
+        compare_at_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+          nullable: true
+        discount_pct:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+        sale_start:
+          type: string
+          format: date-time
+          nullable: true
+        sale_end:
+          type: string
+          format: date-time
+          nullable: true
+        stock:
+          type: integer
+        weight_kg:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,3})?$
+        length_cm:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
+        width_cm:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
+        height_cm:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
+        is_active:
+          type: boolean
+      required:
+      - price
+      - title
+    ProductWriteRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 500
+        description:
+          type: string
+        category:
+          type: integer
+          nullable: true
+        price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+        currency:
+          $ref: '#/components/schemas/CurrencyEnum'
+        compare_at_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+          nullable: true
+        discount_pct:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+        sale_start:
+          type: string
+          format: date-time
+          nullable: true
+        sale_end:
+          type: string
+          format: date-time
+          nullable: true
+        stock:
+          type: integer
+        weight_kg:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,3})?$
+        length_cm:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
+        width_cm:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
+        height_cm:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
+        is_active:
+          type: boolean
+      required:
+      - price
+      - title
+    UserAddress:
+      type: object
+      description: User address book serializer.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        label:
+          type: string
+          maxLength: 50
+        street:
+          type: string
+        city:
+          type: string
+          maxLength: 100
+        state:
+          type: string
+          maxLength: 100
+        country:
+          type: string
+          maxLength: 100
+        postal_code:
+          type: string
+          maxLength: 20
+        is_default:
+          type: boolean
+      required:
+      - city
+      - id
+      - postal_code
+      - state
+      - street
+    UserAddressRequest:
+      type: object
+      description: User address book serializer.
+      properties:
+        label:
+          type: string
+          minLength: 1
+          maxLength: 50
+        street:
+          type: string
+          minLength: 1
+        city:
+          type: string
+          minLength: 1
+          maxLength: 100
+        state:
+          type: string
+          minLength: 1
+          maxLength: 100
+        country:
+          type: string
+          minLength: 1
+          maxLength: 100
+        postal_code:
+          type: string
+          minLength: 1
+          maxLength: 20
+        is_default:
+          type: boolean
+      required:
+      - city
+      - postal_code
+      - state
+      - street
+  securitySchemes:
+    jwtAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

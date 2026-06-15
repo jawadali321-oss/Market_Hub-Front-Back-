@@ -1,0 +1,23 @@
+{
+  "app_name": "MarketHub", "login": "Login", "register": "Register",
+  "logout": "Logout", "email": "Email", "password": "Password",
+  "confirm_password": "Confirm Password", "forgot_password": "Forgot Password",
+  "search": "Search", "cart": "Cart", "checkout": "Checkout",
+  "orders": "Orders", "profile": "Profile", "notifications": "Notifications",
+  "seller_dashboard": "Seller Dashboard", "products": "Products",
+  "categories": "Categories", "add_to_cart": "Add to Cart",
+  "buy_now": "Buy Now", "price": "Price", "quantity": "Quantity",
+  "total": "Total", "subtotal": "Subtotal", "shipping": "Shipping",
+  "discount": "Discount", "tax": "Tax", "order_placed": "Order Placed",
+  "order_confirmed": "Order Confirmed", "order_shipped": "Order Shipped",
+  "order_delivered": "Order Delivered", "order_cancelled": "Order Cancelled",
+  "reviews": "Reviews", "write_review": "Write a Review", "rating": "Rating",
+  "submit": "Submit", "cancel": "Cancel", "save": "Save", "edit": "Edit",
+  "delete": "Delete", "loading": "Loading...",
+  "error_generic": "Something went wrong. Please try again.",
+  "success": "Success", "out_of_stock": "Out of Stock", "sold_out": "Sold Out",
+  "free_shipping": "Free Shipping", "view_all": "View All",
+  "see_more": "See More", "apply": "Apply", "promo_code": "Promo Code",
+  "track_order": "Track Order", "return_order": "Return Order",
+  "wishlist": "Wishlist", "share": "Share", "language": "English"
+}

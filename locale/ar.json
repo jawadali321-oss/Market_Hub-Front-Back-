@@ -1,0 +1,23 @@
+{
+  "app_name": "ماركت هب", "login": "تسجيل الدخول", "register": "سجل",
+  "logout": "تسجيل خروج", "email": "البريد الإلكتروني", "password": "كلمة المرور",
+  "confirm_password": "تأكيد كلمة المرور", "forgot_password": "نسيت كلمة المرور؟",
+  "search": "بحث", "cart": "سلة التسوق", "checkout": "الدفع",
+  "orders": "الطلبات", "profile": "الملف الشخصي", "notifications": "الإشعارات",
+  "seller_dashboard": "لوحة البائع", "products": "المنتجات",
+  "categories": "الفئات", "add_to_cart": "أضف إلى السلة",
+  "buy_now": "اشتر الآن", "price": "السعر", "quantity": "الكمية",
+  "total": "الإجمالي", "subtotal": "المجموع الفرعي", "shipping": "الشحن",
+  "discount": "خصم", "tax": "ضريبة", "order_placed": "تم تقديم الطلب",
+  "order_confirmed": "تم تأكيد الطلب", "order_shipped": "تم شحن الطلب",
+  "order_delivered": "تم تسليم الطلب", "order_cancelled": "تم إلغاء الطلب",
+  "reviews": "المراجعات", "write_review": "اكتب مراجعة", "rating": "التقييم",
+  "submit": "إرسال", "cancel": "إلغاء", "save": "حفظ", "edit": "تعديل",
+  "delete": "حذف", "loading": "جار التحميل...",
+  "error_generic": "حدث خطأ ما. يرجى المحاولة مرة أخرى.",
+  "success": "نجح", "out_of_stock": "غير متوفر", "sold_out": "نفذ المخزون",
+  "free_shipping": "شحن مجاني", "view_all": "عرض الكل",
+  "see_more": "رؤية المزيد", "apply": "تطبيق", "promo_code": "رمز ترويجي",
+  "track_order": "تتبع الطلب", "return_order": "إرجاع الطلب",
+  "wishlist": "قائمة الرغبات", "share": "مشاركة", "language": "العربية"
+}

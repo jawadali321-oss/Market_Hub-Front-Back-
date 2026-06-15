@@ -1,0 +1,51 @@
+version: '3.9'
+
+services:
+  db_test:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: markethub_test
+      POSTGRES_USER: markethub_user
+      POSTGRES_PASSWORD: strongpassword
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U markethub_user -d markethub_test"]
+      interval: 3s
+      timeout: 5s
+      retries: 10
+
+  redis_test:
+    image: redis:7-alpine
+    ports:
+      - "6380:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  test_runner:
+    build: .
+    command: >
+      sh -c "
+        python manage.py migrate --settings=config.settings.test &&
+        pytest apps/tests/ -v --tb=short
+      "
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.test
+      SECRET_KEY: test-secret-key-not-for-production
+      DB_NAME: markethub_test
+      DB_USER: markethub_user
+      DB_PASS: strongpassword
+      DB_HOST: db_test
+      DB_PORT: 5432
+      REDIS_URL: redis://redis_test:6379/0
+      DEBUG: "False"
+    depends_on:
+      db_test:
+        condition: service_healthy
+      redis_test:
+        condition: service_healthy
+    volumes:
+      - .:/app

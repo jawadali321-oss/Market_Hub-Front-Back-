@@ -1,0 +1,2192 @@
+openapi: 3.0.3
+info:
+  title: MarketHub API
+  version: 1.0.0
+  description: |
+    Full-Stack Marketplace Platform — Pakistan (PKR)
+    Base URL: http://127.0.0.1:8002/api/v1
+    Auth: Bearer JWT token in Authorization header
+    All responses: { "success": true/false, "data": ..., "error": ..., "pagination": ... }
+
+    Test Accounts:
+      buyer:  buyer@test.com  / NewPass123!
+      seller: seller@test.com / StrongPass123!
+      admin:  admin@admin.com / TestAdmin@999
+
+servers:
+  - url: http://127.0.0.1:8002/api/v1
+
+security:
+  - bearerAuth: []
+
+tags:
+  - name: Auth
+  - name: Cart
+  - name: Checkout
+  - name: Orders
+  - name: Products
+  - name: Reviews
+  - name: Categories
+  - name: Payments
+  - name: Notifications
+  - name: Logistics
+  - name: Seller
+  - name: Admin
+
+paths:
+
+  # ─────────────────────────────────────────
+  # AUTH
+  # ─────────────────────────────────────────
+
+  /auth/register/:
+    post:
+      tags: [Auth]
+      summary: Register new user
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+            example:
+              email: buyer@test.com
+              password: NewPass123!
+              display_name: John Doe
+              role: buyer
+      responses:
+        '201':
+          description: Registered. Check email for verification link.
+
+  /auth/verify-email/{token}/:
+    get:
+      tags: [Auth]
+      summary: Verify email address
+      security: []
+      parameters:
+        - in: path
+          name: token
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Email verified successfully.
+
+  /auth/login/:
+    post:
+      tags: [Auth]
+      summary: Login — returns access token
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+            example:
+              email: buyer@test.com
+              password: NewPass123!
+      responses:
+        '200':
+          description: Login successful
+          content:
+            application/json:
+              example:
+                success: true
+                data:
+                  access_token: eyJhbGci...
+                  user:
+                    id: 7c664811-11f7-4fc5-9a69-7db5a5673b90
+                    email: buyer@test.com
+                    display_name: John Doe
+                    role: buyer
+                    is_verified: true
+                    is_2fa_enabled: false
+                    kyc_status: not_submitted
+                    language: en
+                    has_seller_profile: false
+
+  /auth/logout/:
+    post:
+      tags: [Auth]
+      summary: Logout (invalidate refresh token cookie)
+      responses:
+        '200':
+          description: Logged out successfully.
+
+  /auth/token/refresh/:
+    post:
+      tags: [Auth]
+      summary: Refresh access token using httpOnly cookie
+      security: []
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+            example: {}
+      responses:
+        '200':
+          description: New access token returned
+          content:
+            application/json:
+              example:
+                success: true
+                data:
+                  access_token: eyJhbGci...
+
+  /auth/me/:
+    get:
+      tags: [Auth]
+      summary: Get current user profile
+      responses:
+        '200':
+          content:
+            application/json:
+              example:
+                success: true
+                data:
+                  id: 7c664811-11f7-4fc5-9a69-7db5a5673b90
+                  email: buyer@test.com
+                  display_name: John Doe
+                  role: buyer
+                  is_verified: true
+                  kyc_status: not_submitted
+                  language: en
+          description: ''
+    patch:
+      tags: [Auth]
+      summary: Update profile
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateProfileRequest'
+            example:
+              display_name: John Doe Updated
+              language: ur
+      responses:
+        '200':
+          description: Profile updated successfully.
+
+  /auth/password/change/:
+    post:
+      tags: [Auth]
+      summary: Change password
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChangePasswordRequest'
+            example:
+              current_password: NewPass123!
+              new_password: NewPass456!
+              confirm_password: NewPass456!
+      responses:
+        '200':
+          description: Password changed. Please log in again.
+
+  /auth/password/reset/:
+    post:
+      tags: [Auth]
+      summary: Request password reset email
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  format: email
+            example:
+              email: buyer@test.com
+      responses:
+        '200':
+          description: Reset link sent if account exists.
+
+  /auth/password/reset/confirm/:
+    post:
+      tags: [Auth]
+      summary: Confirm password reset with token
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PasswordResetConfirmRequest'
+            example:
+              token: d67413df-02d8-420f-ac2c-27fa9961bf04
+              new_password: NewPass123!
+              confirm_password: NewPass123!
+      responses:
+        '200':
+          description: Password reset. Please log in with your new password.
+
+  /auth/2fa/enable/:
+    post:
+      tags: [Auth]
+      summary: Enable 2FA — returns QR code / secret
+      responses:
+        '200':
+          description: Returns TOTP secret and QR code URL.
+
+  /auth/2fa/verify/:
+    post:
+      tags: [Auth]
+      summary: Verify TOTP code to activate 2FA
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                totp_code:
+                  type: string
+                  minLength: 6
+                  maxLength: 6
+            example:
+              totp_code: "123456"
+      responses:
+        '200':
+          description: 2FA enabled.
+
+  /auth/2fa/disable/:
+    post:
+      tags: [Auth]
+      summary: Disable 2FA
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                totp_code:
+                  type: string
+            example:
+              totp_code: "123456"
+      responses:
+        '200':
+          description: 2FA disabled.
+
+  /auth/addresses/:
+    get:
+      tags: [Auth]
+      summary: List saved addresses
+      responses:
+        '200':
+          description: List of addresses.
+    post:
+      tags: [Auth]
+      summary: Add address
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddressRequest'
+            example:
+              label: Home
+              street: 123 Main Street
+              city: Karachi
+              state: Sindh
+              postal_code: "75000"
+              country: PK
+              is_default: true
+      responses:
+        '201':
+          description: Address added.
+
+  /auth/addresses/{id}/:
+    get:
+      tags: [Auth]
+      summary: Get address by ID
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Address detail.
+    patch:
+      tags: [Auth]
+      summary: Update address
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        content:
+          application/json:
+            example:
+              is_default: true
+      responses:
+        '200':
+          description: Address updated.
+    delete:
+      tags: [Auth]
+      summary: Delete address
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Deleted.
+
+  /auth/kyc/status/:
+    get:
+      tags: [Auth]
+      summary: Get KYC status for current user
+      responses:
+        '200':
+          description: KYC status.
+
+  /auth/kyc/upload/:
+    post:
+      tags: [Auth]
+      summary: Upload KYC document
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                document_type:
+                  type: string
+                  enum: [cnic, passport, driving_license]
+                front_image:
+                  type: string
+                  format: binary
+                back_image:
+                  type: string
+                  format: binary
+      responses:
+        '200':
+          description: KYC submitted for review.
+
+  /auth/devices/:
+    post:
+      tags: [Auth]
+      summary: Register push notification device token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example:
+              token: fcm-device-token-here
+              platform: android
+      responses:
+        '200':
+          description: Device registered.
+
+  /auth/devices/unregister/:
+    delete:
+      tags: [Auth]
+      summary: Unregister device token
+      requestBody:
+        content:
+          application/json:
+            example:
+              token: fcm-device-token-here
+      responses:
+        '200':
+          description: Device unregistered.
+
+  /auth/account/:
+    delete:
+      tags: [Auth]
+      summary: Delete account (GDPR)
+      responses:
+        '200':
+          description: Account deleted.
+
+  # ─────────────────────────────────────────
+  # CART
+  # ─────────────────────────────────────────
+
+  /cart/:
+    get:
+      tags: [Cart]
+      summary: View cart
+      security:
+        - bearerAuth: []
+        - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              example:
+                success: true
+                data:
+                  id: 1
+                  items:
+                    - id: 1
+                      product: 8928b6f1-6169-4acf-b5bd-6e669521946b
+                      product_title: Samsung Galaxy S24
+                      quantity: 2
+                      unit_price: "135000.00"
+                      subtotal: "270000.00"
+          description: ''
+    delete:
+      tags: [Cart]
+      summary: Clear cart
+      security:
+        - bearerAuth: []
+        - {}
+      responses:
+        '200':
+          description: Cart cleared.
+
+  /cart/items/:
+    post:
+      tags: [Cart]
+      summary: Add item to cart
+      security:
+        - bearerAuth: []
+        - {}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CartItemWriteRequest'
+            example:
+              product_id: 8928b6f1-6169-4acf-b5bd-6e669521946b
+              quantity: 2
+      responses:
+        '201':
+          content:
+            application/json:
+              example:
+                success: true
+                data:
+                  id: 1
+                  product: 8928b6f1-6169-4acf-b5bd-6e669521946b
+                  product_title: Samsung Galaxy S24
+                  quantity: 2
+                  unit_price: "135000.00"
+                  subtotal: "270000.00"
+          description: ''
+
+  /cart/items/{id}/:
+    patch:
+      tags: [Cart]
+      summary: Update cart item quantity
+      security:
+        - bearerAuth: []
+        - {}
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        content:
+          application/json:
+            example:
+              quantity: 1
+      responses:
+        '200':
+          description: Cart item updated.
+    delete:
+      tags: [Cart]
+      summary: Remove item from cart
+      security:
+        - bearerAuth: []
+        - {}
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Item removed.
+
+  /cart/merge/:
+    post:
+      tags: [Cart]
+      summary: Merge guest cart into logged-in cart
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example:
+              session_key: guest-session-abc123
+      responses:
+        '200':
+          content:
+            application/json:
+              example:
+                success: true
+                data:
+                  merged: 2
+          description: ''
+
+  # ─────────────────────────────────────────
+  # CHECKOUT
+  # ─────────────────────────────────────────
+
+  /checkout/:
+    post:
+      tags: [Checkout]
+      summary: Place order
+      description: |
+        payment_method: "cod" (no Stripe) or "stripe" (returns client_secret for frontend confirmation)
+        shipping_address requires: street, city, postal_code, country
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CheckoutRequest'
+            examples:
+              cod:
+                summary: Cash on Delivery
+                value:
+                  shipping_address:
+                    full_name: John Doe
+                    phone: "03001234567"
+                    street: 123 Main Street
+                    city: Karachi
+                    state: Sindh
+                    postal_code: "75000"
+                    country: PK
+                  payment_method: cod
+                  currency: PKR
+              stripe:
+                summary: Stripe card payment
+                value:
+                  shipping_address:
+                    full_name: John Doe
+                    phone: "03001234567"
+                    street: 123 Main Street
+                    city: Karachi
+                    state: Sindh
+                    postal_code: "75000"
+                    country: PK
+                  payment_method: stripe
+                  currency: PKR
+      responses:
+        '201':
+          content:
+            application/json:
+              examples:
+                cod:
+                  value:
+                    success: true
+                    data:
+                      order_id: 7b2fa577-f6d4-4d32-be38-4b8940fb4c1f
+                      client_secret: null
+                      total_amount: "135000.00"
+                      currency: PKR
+                stripe:
+                  value:
+                    success: true
+                    data:
+                      order_id: 7b2fa577-f6d4-4d32-be38-4b8940fb4c1f
+                      client_secret: pi_3TXRES23v30R2XnZ063DnJvK_secret_xxx
+                      total_amount: "135000.00"
+                      currency: PKR
+          description: ''
+
+  # ─────────────────────────────────────────
+  # ORDERS
+  # ─────────────────────────────────────────
+
+  /orders/:
+    get:
+      tags: [Orders]
+      summary: List buyer orders
+      responses:
+        '200':
+          content:
+            application/json:
+              example:
+                success: true
+                data:
+                  - id: 7b2fa577-f6d4-4d32-be38-4b8940fb4c1f
+                    status: delivered
+                    total_amount: "135000.00"
+                    currency: PKR
+                    item_count: 1
+                    created_at: "2026-05-15T19:17:12Z"
+                pagination:
+                  page: 1
+                  page_size: 20
+                  total: 2
+          description: ''
+
+  /orders/{id}/:
+    get:
+      tags: [Orders]
+      summary: Get order detail
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          content:
+            application/json:
+              example:
+                success: true
+                data:
+                  id: 7b2fa577-f6d4-4d32-be38-4b8940fb4c1f
+                  status: delivered
+                  subtotal: "135000.00"
+                  shipping_cost: "0.00"
+                  discount_amount: "0.00"
+                  tax_amount: "0.00"
+                  total_amount: "135000.00"
+                  currency: PKR
+                  shipping_address:
+                    full_name: John Doe
+                    phone: "03001234567"
+                    street: 123 Main Street
+                    city: Karachi
+                    state: Sindh
+                    postal_code: "75000"
+                    country: PK
+                  payment_intent_id: pi_3TXRES23v30R2XnZ063DnJvK
+                  items:
+                    - id: 3
+                      product: 8928b6f1-6169-4acf-b5bd-6e669521946b
+                      quantity: 1
+                      unit_price: "135000.00"
+                      subtotal: "135000.00"
+                      product_snapshot:
+                        title: Samsung Galaxy S24
+                        price: "135000.00"
+                  confirmed_at: "2026-05-15T19:18:39Z"
+                  shipped_at: "2026-05-15T19:20:21Z"
+                  delivered_at: "2026-05-15T19:20:21Z"
+          description: ''
+
+  /orders/{id}/status/:
+    patch:
+      tags: [Orders]
+      summary: Update order status (seller/admin)
+      description: |
+        Valid transitions:
+          new → confirmed → processing → shipped → delivered → returned → refunded
+          new → cancelled, confirmed → cancelled, processing → cancelled
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  enum: [confirmed, processing, shipped, delivered, returned, refunded, cancelled]
+            example:
+              status: confirmed
+      responses:
+        '200':
+          description: Status updated.
+
+  /orders/{id}/cancel/:
+    post:
+      tags: [Orders]
+      summary: Cancel order (buyer)
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        content:
+          application/json:
+            example:
+              reason: Changed my mind
+      responses:
+        '200':
+          description: Order cancelled.
+
+  /orders/{id}/return/:
+    post:
+      tags: [Orders]
+      summary: Request return (buyer, after delivery)
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example:
+              reason: Screen has a scratch
+              evidence_urls: []
+      responses:
+        '200':
+          content:
+            application/json:
+              example:
+                success: true
+                data:
+                  return_id: 1
+                  status: pending
+          description: ''
+
+  /orders/{id}/invoice/:
+    get:
+      tags: [Orders]
+      summary: Get invoice (generated after payment confirmed)
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          content:
+            application/json:
+              example:
+                success: true
+                data:
+                  invoice_number: INV-2026-00006
+                  pdf_url: /media/invoices/INV-2026-00006.pdf
+                  created_at: "2026-05-15T19:22:52Z"
+          description: ''
+
+  /orders/batch-confirm/:
+    post:
+      tags: [Orders]
+      summary: Batch confirm multiple orders (seller)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example:
+              order_ids:
+                - 7b2fa577-f6d4-4d32-be38-4b8940fb4c1f
+      responses:
+        '200':
+          content:
+            application/json:
+              example:
+                success: true
+                data:
+                  confirmed:
+                    - 7b2fa577-f6d4-4d32-be38-4b8940fb4c1f
+                  skipped: []
+          description: ''
+
+  # ─────────────────────────────────────────
+  # PRODUCTS
+  # ─────────────────────────────────────────
+
+  /products/:
+    get:
+      tags: [Products]
+      summary: List products with filters
+      security:
+        - bearerAuth: []
+        - {}
+      parameters:
+        - in: query
+          name: q
+          schema:
+            type: string
+          description: Search query
+        - in: query
+          name: category
+          schema:
+            type: integer
+        - in: query
+          name: min_price
+          schema:
+            type: number
+        - in: query
+          name: max_price
+          schema:
+            type: number
+        - in: query
+          name: ordering
+          schema:
+            type: string
+            enum: [price, -price, created_at, -created_at, view_count]
+        - in: query
+          name: is_on_sale
+          schema:
+            type: boolean
+        - in: query
+          name: page
+          schema:
+            type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              example:
+                results:
+                  - id: 8928b6f1-6169-4acf-b5bd-6e669521946b
+                    title: Samsung Galaxy S24
+                    price: "150000.00"
+                    current_price: "135000.00"
+                    currency: PKR
+                    discount_pct: "10.00"
+                    is_on_sale: true
+                    stock: 48
+                    category: 2
+                    category_name: Mobile Phones
+          description: ''
+    post:
+      tags: [Products]
+      summary: Create product (seller)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example:
+              title: Samsung Galaxy S24
+              description: Latest Samsung flagship smartphone with AI features
+              price: "150000.00"
+              currency: PKR
+              stock: 50
+              category: 2
+              weight_kg: 0.170
+              discount_pct: "10.00"
+      responses:
+        '201':
+          description: Product created.
+
+  /products/search/:
+    get:
+      tags: [Products]
+      summary: Search products
+      security:
+        - bearerAuth: []
+        - {}
+      parameters:
+        - in: query
+          name: q
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Search results.
+
+  /products/compare/:
+    get:
+      tags: [Products]
+      summary: Compare multiple products side by side
+      security:
+        - bearerAuth: []
+        - {}
+      parameters:
+        - in: query
+          name: ids
+          required: true
+          schema:
+            type: string
+          description: "Comma-separated product UUIDs. E.g: id1,id2"
+      responses:
+        '200':
+          content:
+            application/json:
+              example:
+                success: true
+                data:
+                  count: 2
+                  products:
+                    - id: 8928b6f1-6169-4acf-b5bd-6e669521946b
+                      title: Samsung Galaxy S24
+                      price: "150000.00"
+                      current_price: "135000.00"
+                      stock: 48
+                      rating_avg: null
+                      variants: []
+                      seller:
+                        store_name: Test Seller's Store
+                        reputation_score: "0.00"
+          description: ''
+
+  /products/{id}/:
+    get:
+      tags: [Products]
+      summary: Get product detail
+      security:
+        - bearerAuth: []
+        - {}
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Product detail.
+    patch:
+      tags: [Products]
+      summary: Update product (seller)
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        content:
+          application/json:
+            example:
+              price: "155000.00"
+              stock: 45
+      responses:
+        '200':
+          description: Product updated.
+    delete:
+      tags: [Products]
+      summary: Delete product (seller)
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '204':
+          description: Deleted.
+
+  /products/{id}/clone/:
+    post:
+      tags: [Products]
+      summary: Clone product
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '201':
+          description: Cloned product created.
+
+  /products/{id}/images/:
+    post:
+      tags: [Products]
+      summary: Upload product image
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                image:
+                  type: string
+                  format: binary
+                is_primary:
+                  type: boolean
+      responses:
+        '201':
+          description: Image uploaded.
+
+  /products/bulk_upload/:
+    post:
+      tags: [Products]
+      summary: Bulk upload products via CSV/JSON
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+      responses:
+        '200':
+          description: Bulk upload result.
+
+  # ─────────────────────────────────────────
+  # REVIEWS
+  # ─────────────────────────────────────────
+
+  /products/{product_id}/reviews/:
+    get:
+      tags: [Reviews]
+      summary: List reviews for a product
+      security:
+        - bearerAuth: []
+        - {}
+      parameters:
+        - in: path
+          name: product_id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          content:
+            application/json:
+              example:
+                success: true
+                data:
+                  - id: 1
+                    buyer_name: John Doe
+                    rating: 5
+                    body: Samsung Galaxy S24 is amazing!
+                    seller_reply: Thank you John!
+                    helpful_count: 1
+                    is_verified_purchase: true
+                    created_at: "2026-05-15T19:26:24Z"
+          description: ''
+    post:
+      tags: [Reviews]
+      summary: Create review (buyer — must have purchased product)
+      parameters:
+        - in: path
+          name: product_id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReviewCreateRequest'
+            example:
+              order_id: 7b2fa577-f6d4-4d32-be38-4b8940fb4c1f
+              rating: 5
+              body: Samsung Galaxy S24 is amazing. AI features are top notch!
+              photo_urls: []
+      responses:
+        '201':
+          description: Review created.
+
+  /reviews/{review_id}/reply/:
+    post:
+      tags: [Reviews]
+      summary: Seller replies to a review (once only)
+      parameters:
+        - in: path
+          name: review_id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reply:
+                  type: string
+            example:
+              reply: Thank you! Glad you love it.
+      responses:
+        '200':
+          description: Reply posted.
+
+  /reviews/{review_id}/vote/:
+    post:
+      tags: [Reviews]
+      summary: Vote review as helpful or not
+      parameters:
+        - in: path
+          name: review_id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                is_helpful:
+                  type: boolean
+            example:
+              is_helpful: true
+      responses:
+        '200':
+          content:
+            application/json:
+              example:
+                success: true
+                data:
+                  helpful_count: 1
+          description: ''
+
+  /reviews/{review_id}/flag/:
+    post:
+      tags: [Reviews]
+      summary: Flag review for moderation
+      parameters:
+        - in: path
+          name: review_id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        content:
+          application/json:
+            example:
+              reason: Spam or fake review
+      responses:
+        '200':
+          content:
+            application/json:
+              example:
+                success: true
+                data:
+                  flagged: true
+          description: ''
+
+  # ─────────────────────────────────────────
+  # CATEGORIES
+  # ─────────────────────────────────────────
+
+  /categories/:
+    get:
+      tags: [Categories]
+      summary: List all categories
+      security:
+        - bearerAuth: []
+        - {}
+      responses:
+        '200':
+          description: Category list.
+    post:
+      tags: [Categories]
+      summary: Create category (admin)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example:
+              name: Mobile Phones
+              parent: null
+      responses:
+        '201':
+          description: Category created.
+
+  /categories/{id}/:
+    get:
+      tags: [Categories]
+      summary: Get category
+      security:
+        - bearerAuth: []
+        - {}
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Category detail.
+    patch:
+      tags: [Categories]
+      summary: Update category (admin)
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        content:
+          application/json:
+            example:
+              name: Smartphones
+      responses:
+        '200':
+          description: Updated.
+    delete:
+      tags: [Categories]
+      summary: Delete category (admin)
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Deleted.
+
+  # ─────────────────────────────────────────
+  # PAYMENTS
+  # ─────────────────────────────────────────
+
+  /payments/methods/:
+    get:
+      tags: [Payments]
+      summary: List saved payment methods
+      responses:
+        '200':
+          content:
+            application/json:
+              example:
+                success: true
+                data:
+                  - id: 81fa7cf9-d7fd-40a9-b6a3-a4779e0a3ca6
+                    stripe_payment_method_id: pm_card_visa
+                    card_brand: visa
+                    card_last4: "4242"
+                    card_exp_month: 5
+                    card_exp_year: 2027
+                    is_default: true
+          description: ''
+    post:
+      tags: [Payments]
+      summary: Add payment method (Stripe pm_ ID)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                payment_method_id:
+                  type: string
+                  description: Stripe payment method ID (pm_...)
+                set_as_default:
+                  type: boolean
+            example:
+              payment_method_id: pm_card_visa
+              set_as_default: true
+      responses:
+        '201':
+          description: Payment method saved.
+
+  /payments/methods/{id}/:
+    patch:
+      tags: [Payments]
+      summary: Update payment method
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        content:
+          application/json:
+            example:
+              is_default: true
+      responses:
+        '200':
+          description: Updated.
+    delete:
+      tags: [Payments]
+      summary: Delete payment method
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '204':
+          description: Deleted.
+
+  /payments/methods/{id}/default/:
+    patch:
+      tags: [Payments]
+      summary: Set payment method as default
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Set as default.
+    delete:
+      tags: [Payments]
+      summary: Remove default flag from payment method
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Default removed.
+
+  /payments/coupons/validate/:
+    post:
+      tags: [Payments]
+      summary: Validate coupon code
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example:
+              code: SAVE10
+              order_total: "335000.00"
+      responses:
+        '200':
+          description: Coupon valid with discount details.
+        '404':
+          description: Coupon not found.
+
+  /payments/webhook/stripe/:
+    post:
+      tags: [Payments]
+      summary: Stripe webhook receiver
+      security: []
+      responses:
+        '200':
+          description: Webhook processed.
+
+  /payments/webhook/paypal/:
+    post:
+      tags: [Payments]
+      summary: PayPal webhook receiver
+      security: []
+      responses:
+        '200':
+          description: Webhook processed.
+
+  # ─────────────────────────────────────────
+  # NOTIFICATIONS
+  # ─────────────────────────────────────────
+
+  /notifications/:
+    get:
+      tags: [Notifications]
+      summary: List notifications
+      responses:
+        '200':
+          content:
+            application/json:
+              example:
+                success: true
+                data:
+                  - id: 4
+                    type: ORDER_CONFIRMED
+                    title: Order Confirmed
+                    body: "Order #7b2fa577 confirmed by seller."
+                    is_read: false
+                    deep_link: "markethub://orders/7b2fa577-f6d4-4d32-be38-4b8940fb4c1f"
+                    created_at: "2026-05-15T19:18:39Z"
+                unread_count: 1
+          description: ''
+
+  /notifications/{id}/read/:
+    patch:
+      tags: [Notifications]
+      summary: Mark notification as read
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Marked as read.
+
+  /notifications/read-all/:
+    post:
+      tags: [Notifications]
+      summary: Mark all notifications as read
+      responses:
+        '200':
+          content:
+            application/json:
+              example:
+                success: true
+                data:
+                  marked_read: 3
+          description: ''
+
+  # ─────────────────────────────────────────
+  # LOGISTICS
+  # ─────────────────────────────────────────
+
+  /logistics/rates/:
+    post:
+      tags: [Logistics]
+      summary: Get shipping rates from couriers
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example:
+              origin_city: Lahore
+              destination_city: Karachi
+              weight_kg: 0.5
+      responses:
+        '200':
+          content:
+            application/json:
+              example:
+                success: true
+                data:
+                  - courier: tcs
+                    rate: 350
+                    currency: PKR
+                    estimated_days: 2
+          description: ''
+
+  /logistics/webhook/{courier}/:
+    post:
+      tags: [Logistics]
+      summary: Courier webhook for tracking updates
+      security: []
+      parameters:
+        - in: path
+          name: courier
+          required: true
+          schema:
+            type: string
+            enum: [tcs, leopards, fedex]
+      responses:
+        '200':
+          description: Webhook processed.
+
+  # ─────────────────────────────────────────
+  # SELLER
+  # ─────────────────────────────────────────
+
+  /seller/dashboard/:
+    get:
+      tags: [Seller]
+      summary: Seller dashboard summary
+      responses:
+        '200':
+          content:
+            application/json:
+              example:
+                success: true
+                data:
+                  revenue_today: 0.0
+                  revenue_week: 135000.0
+                  revenue_month: 135000.0
+                  orders_today: 2
+                  pending_orders: 0
+                  top_5_products:
+                    - id: 8928b6f1-6169-4acf-b5bd-6e669521946b
+                      title: Samsung Galaxy S24
+                      units_sold: 1
+                      revenue: 135000.0
+                  low_stock_alerts: []
+          description: ''
+
+  /seller/analytics/:
+    get:
+      tags: [Seller]
+      summary: Daily revenue analytics
+      parameters:
+        - in: query
+          name: from
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: to
+          schema:
+            type: string
+            format: date
+      responses:
+        '200':
+          content:
+            application/json:
+              example:
+                success: true
+                data:
+                  - date: "2026-05-15"
+                    revenue: 135000.0
+                    orders: 1
+                    units_sold: 1
+          description: ''
+
+  /seller/heatmap/:
+    get:
+      tags: [Seller]
+      summary: Order heatmap by city and country
+      responses:
+        '200':
+          content:
+            application/json:
+              example:
+                success: true
+                data:
+                  by_city:
+                    - city: Karachi
+                      country: PK
+                      orders: 1
+                  by_country:
+                    - country: PK
+                      orders: 1
+                  total_orders: 1
+          description: ''
+
+  /seller/inventory/:
+    get:
+      tags: [Seller]
+      summary: Seller product inventory list
+      responses:
+        '200':
+          content:
+            application/json:
+              example:
+                success: true
+                data:
+                  - id: 8928b6f1-6169-4acf-b5bd-6e669521946b
+                    title: Samsung Galaxy S24
+                    stock: 48
+                    is_active: true
+                    price: "150000.00"
+                    currency: PKR
+          description: ''
+
+  /seller/payouts/:
+    get:
+      tags: [Seller]
+      summary: List seller payouts
+      responses:
+        '200':
+          content:
+            application/json:
+              example:
+                success: true
+                data: []
+                pagination:
+                  page: 1
+                  page_size: 20
+                  total: 0
+          description: ''
+
+  /seller/shipments/:
+    post:
+      tags: [Seller]
+      summary: Create shipment via courier
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example:
+              order_id: 7b2fa577-f6d4-4d32-be38-4b8940fb4c1f
+              courier: tcs
+              warehouse_address:
+                street: 456 Seller Street
+                city: Lahore
+                country: PK
+      responses:
+        '201':
+          content:
+            application/json:
+              example:
+                success: true
+                data:
+                  id: 2259cca1-7531-4dc8-93d6-80cd24f980a5
+                  order: 7b2fa577-f6d4-4d32-be38-4b8940fb4c1f
+                  courier: tcs
+                  tracking_number: TCS-MOCK-7B2FA577
+                  status: Created
+                  waybill_url: https://mock.tcs.com/waybill.pdf
+          description: ''
+
+  /seller/kyc/status/:
+    get:
+      tags: [Seller]
+      summary: Get seller KYC status
+      responses:
+        '200':
+          description: KYC status.
+
+  /seller/kyc/upload/:
+    post:
+      tags: [Seller]
+      summary: Upload seller KYC documents
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                document_type:
+                  type: string
+                front_image:
+                  type: string
+                  format: binary
+      responses:
+        '200':
+          description: KYC submitted.
+
+  # ─────────────────────────────────────────
+  # ADMIN
+  # ─────────────────────────────────────────
+
+  /admin/analytics/:
+    get:
+      tags: [Admin]
+      summary: Platform-wide analytics
+      responses:
+        '200':
+          content:
+            application/json:
+              example:
+                success: true
+                data:
+                  total_gmv: 135000.0
+                  active_sellers: 1
+                  active_buyers: 1
+                  active_listings: 3
+                  new_users_30d: 3
+                  top_sellers:
+                    - seller_id: d5e07492-65b6-4bc8-a08a-227f5ca59bbe
+                      revenue: 135000.0
+                  top_categories:
+                    - product__category__name: Mobile Phones
+                      units: 1
+          description: ''
+
+  /admin/users/:
+    get:
+      tags: [Admin]
+      summary: List all users
+      responses:
+        '200':
+          description: User list.
+
+  /admin/users/{user_id}/:
+    get:
+      tags: [Admin]
+      summary: Get user detail
+      parameters:
+        - in: path
+          name: user_id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: User detail.
+    patch:
+      tags: [Admin]
+      summary: Update user (activate/deactivate/change role)
+      parameters:
+        - in: path
+          name: user_id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        content:
+          application/json:
+            example:
+              is_active: false
+              role: seller
+      responses:
+        '200':
+          description: User updated.
+
+  /admin/kyc/:
+    get:
+      tags: [Admin]
+      summary: List pending KYC submissions
+      responses:
+        '200':
+          description: KYC list.
+
+  /admin/kyc/{user_id}/:
+    get:
+      tags: [Admin]
+      summary: Get KYC detail for user
+      parameters:
+        - in: path
+          name: user_id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: KYC detail.
+    post:
+      tags: [Admin]
+      summary: Approve or reject KYC
+      parameters:
+        - in: path
+          name: user_id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example:
+              action: approve
+              notes: Documents verified successfully.
+      responses:
+        '200':
+          description: KYC decision recorded.
+
+  /admin/disputes/:
+    get:
+      tags: [Admin]
+      summary: List open disputes (admin)
+      responses:
+        '200':
+          content:
+            application/json:
+              example:
+                success: true
+                data:
+                  - id: 1
+                    order: 7b2fa577-f6d4-4d32-be38-4b8940fb4c1f
+                    raised_by: 7c664811-11f7-4fc5-9a69-7db5a5673b90
+                    reason: Screen has a scratch
+                    status: open
+                    created_at: "2026-05-15T19:33:35Z"
+          description: ''
+    post:
+      tags: [Admin]
+      summary: Open a dispute (buyer)
+      description: Buyers call this endpoint — no admin token required.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example:
+              order_id: 7b2fa577-f6d4-4d32-be38-4b8940fb4c1f
+              reason: Item received but screen has a scratch
+      responses:
+        '201':
+          content:
+            application/json:
+              example:
+                success: true
+                data:
+                  id: 1
+                  status: open
+                  reason: Item received but screen has a scratch
+                  created_at: "2026-05-15T19:33:35Z"
+          description: ''
+
+  /admin/disputes/{dispute_id}/:
+    get:
+      tags: [Admin]
+      summary: Get dispute detail
+      parameters:
+        - in: path
+          name: dispute_id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Dispute detail.
+    post:
+      tags: [Admin]
+      summary: Resolve dispute (admin)
+      parameters:
+        - in: path
+          name: dispute_id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DisputeResolveRequest'
+            example:
+              decision: refund
+              admin_notes: Verified scratch in evidence. Full refund approved.
+              refund_amount: "135000.00"
+      responses:
+        '200':
+          content:
+            application/json:
+              example:
+                success: true
+                data:
+                  id: 1
+                  status: resolved
+                  admin_notes: Verified scratch in evidence. Full refund approved.
+                  resolved_at: "2026-05-15T19:33:57Z"
+          description: ''
+
+  /admin/moderation/:
+    get:
+      tags: [Admin]
+      summary: Get flagged reviews and products
+      responses:
+        '200':
+          content:
+            application/json:
+              example:
+                success: true
+                data:
+                  flagged_reviews:
+                    - id: 1
+                      body: Samsung Galaxy S24 is amazing!
+                      product__title: Samsung Galaxy S24
+                      buyer__email: buyer@test.com
+                  flagged_products: []
+          description: ''
+    post:
+      tags: [Admin]
+      summary: Approve or remove flagged content
+      requestBody:
+        required: true
+        content:
+          application/json:
+            examples:
+              approve_review:
+                value:
+                  content_type: review
+                  id: 1
+                  action: approve
+              remove_product:
+                value:
+                  content_type: product
+                  id: 8928b6f1-6169-4acf-b5bd-6e669521946b
+                  action: remove
+      responses:
+        '200':
+          content:
+            application/json:
+              example:
+                success: true
+                data:
+                  action: approve
+                  content_type: review
+          description: ''
+
+  /admin/banners/:
+    get:
+      tags: [Admin]
+      summary: List promo banners
+      responses:
+        '200':
+          description: Banner list.
+    post:
+      tags: [Admin]
+      summary: Create promo banner
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example:
+              title: Summer Sale
+              image_url: https://example.com/banner.jpg
+              link_url: https://example.com/sale
+              is_active: true
+      responses:
+        '201':
+          description: Banner created.
+
+  /admin/banners/{banner_id}/:
+    get:
+      tags: [Admin]
+      summary: Get banner
+      parameters:
+        - in: path
+          name: banner_id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Banner detail.
+    patch:
+      tags: [Admin]
+      summary: Update banner
+      parameters:
+        - in: path
+          name: banner_id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        content:
+          application/json:
+            example:
+              is_active: false
+      responses:
+        '200':
+          description: Updated.
+    delete:
+      tags: [Admin]
+      summary: Delete banner
+      parameters:
+        - in: path
+          name: banner_id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Deleted.
+
+  /admin/commission/:
+    get:
+      tags: [Admin]
+      summary: Get commission settings
+      responses:
+        '200':
+          description: Commission rates.
+    post:
+      tags: [Admin]
+      summary: Update commission settings
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example:
+              category_id: 2
+              rate: "5.00"
+      responses:
+        '200':
+          description: Commission updated.
+
+# ─────────────────────────────────────────
+# COMPONENTS
+# ─────────────────────────────────────────
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+
+    RegisterRequest:
+      type: object
+      required: [email, password, display_name, role]
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          minLength: 8
+        display_name:
+          type: string
+        role:
+          type: string
+          enum: [buyer, seller]
+
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+
+    ChangePasswordRequest:
+      type: object
+      required: [current_password, new_password, confirm_password]
+      properties:
+        current_password:
+          type: string
+        new_password:
+          type: string
+          minLength: 8
+        confirm_password:
+          type: string
+
+    PasswordResetConfirmRequest:
+      type: object
+      required: [token, new_password, confirm_password]
+      properties:
+        token:
+          type: string
+          format: uuid
+        new_password:
+          type: string
+          minLength: 8
+        confirm_password:
+          type: string
+
+    UpdateProfileRequest:
+      type: object
+      properties:
+        display_name:
+          type: string
+        language:
+          type: string
+          enum: [en, ur]
+        avatar_url:
+          type: string
+          format: uri
+
+    AddressRequest:
+      type: object
+      required: [street, city, state, postal_code, country]
+      properties:
+        label:
+          type: string
+        street:
+          type: string
+        city:
+          type: string
+        state:
+          type: string
+        postal_code:
+          type: string
+        country:
+          type: string
+        is_default:
+          type: boolean
+
+    CartItemWriteRequest:
+      type: object
+      required: [product_id, quantity]
+      properties:
+        product_id:
+          type: string
+          format: uuid
+        variant_id:
+          type: string
+          format: uuid
+          nullable: true
+        quantity:
+          type: integer
+          minimum: 1
+
+    CheckoutRequest:
+      type: object
+      required: [shipping_address, payment_method, currency]
+      properties:
+        shipping_address:
+          type: object
+          required: [street, city, postal_code, country]
+          properties:
+            full_name:
+              type: string
+            phone:
+              type: string
+            street:
+              type: string
+            city:
+              type: string
+            state:
+              type: string
+            postal_code:
+              type: string
+            country:
+              type: string
+        payment_method:
+          type: string
+          enum: [cod, stripe, paypal]
+          default: cod
+        currency:
+          type: string
+          default: PKR
+        coupon_code:
+          type: string
+          nullable: true
+        shipping_cost:
+          type: number
+          default: 0
+        tax_amount:
+          type: number
+          default: 0
+
+    ReviewCreateRequest:
+      type: object
+      required: [order_id, rating]
+      properties:
+        order_id:
+          type: string
+          format: uuid
+        rating:
+          type: integer
+          minimum: 1
+          maximum: 5
+        body:
+          type: string
+          maxLength: 2000
+        photo_urls:
+          type: array
+          items:
+            type: string
+            format: uri
+          maxItems: 3
+
+    DisputeResolveRequest:
+      type: object
+      required: [decision]
+      properties:
+        decision:
+          type: string
+          enum: [refund, no_refund]
+        admin_notes:
+          type: string
+        refund_amount:
+          type: string
+          description: Required if decision is refund

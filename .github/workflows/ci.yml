@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  test:
+    runs-on: ubuntu-22.04
+
+    services:
+      db:
+        image: postgres:15
+        env:
+          POSTGRES_DB: test_db
+          POSTGRES_USER: markethub_user
+          POSTGRES_PASSWORD: testpassword
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 5432:5432
+
+      redis:
+        image: redis:7
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 6379:6379
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Lint (flake8)
+        run: flake8 apps/ config/ --max-line-length=120 --exclude=migrations
+
+      - name: Run tests with coverage
+        env:
+          SECRET_KEY: ci-test-secret-key-50chars-xxxxxxxxxxxxxxxxxxxxxxxx
+          DEBUG: 'True'
+          DB_NAME: test_db
+          DB_USER: markethub_user
+          DB_PASSWORD: testpassword
+          DB_HOST: localhost
+          DB_PORT: '5432'
+          REDIS_URL: redis://localhost:6379/0
+          DJANGO_SETTINGS_MODULE: config.settings.dev
+          AWS_ACCESS_KEY_ID: fake
+          AWS_SECRET_ACCESS_KEY: fake
+          AWS_STORAGE_BUCKET_NAME: fake-bucket
+          AWS_S3_REGION_NAME: us-east-1
+          STRIPE_SECRET_KEY: sk_test_fake
+          STRIPE_WEBHOOK_SECRET: whsec_fake
+          PAYPAL_CLIENT_ID: fake
+          PAYPAL_CLIENT_SECRET: fake
+          SENDGRID_API_KEY: SG.fake
+          SENDGRID_FROM_EMAIL: noreply@markethub.com
+          FIREBASE_SERVICE_ACCOUNT_JSON: '{}'
+        run: pytest --cov=apps --cov-report=term-missing --cov-fail-under=60 -x -q
