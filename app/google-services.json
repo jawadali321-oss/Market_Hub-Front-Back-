@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "645292428537",
+    "project_id": "markethub-test-bcdba",
+    "storage_bucket": "markethub-test-bcdba.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:645292428537:android:7514294a0e32b4c7162628",
+        "android_client_info": {
+          "package_name": "com.example.onboardingui"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAcIWTSkmWi8m4ha3vJuCygscvymt87tPo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

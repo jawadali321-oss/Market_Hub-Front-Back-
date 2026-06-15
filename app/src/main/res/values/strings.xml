@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="products">Products</string>
+    <string name="d_optstring">), d.optString(</string>
+    <string name="c_optboolean">), c.optBoolean(</string>
+    <string name="s_99">99+</string>
+    <string name="home___living">Home &amp; Living</string>
+    <string name="mobile_phones">Mobile Phones</string>
+    <string name="s_2e7d32">#2E7D32</string>
+    <string name="s_66bb6a">#66BB6A</string>
+    <string name="s_283593">#283593</string>
+    <string name="s_5c6bc0">#5C6BC0</string>
+    <string name="s_4e342e">#4E342E</string>
+    <string name="s_8d6e63">#8D6E63</string>
+    <string name="new_user">NEW USER</string>
+    <string name="s_0_00">0.00</string>
+    <string name="none">None</string>
+    <string name="promoerror">; promoError =</string>
+    <string name="image">[Image]</string>
+    <string name="jpg">.jpg</string>
+    <string name="png">.png</string>
+    <string name="jpeg">.jpeg</string>
+    <string name="val_lastmessagetime__string">, val lastMessageTime: String =</string>
+    <string name="photo">📷 Photo</string>
+    <string name="product">Product</string>
+    <string name="order">Order</string>
+    <string name="name_must_be_at_least_3_characters">Name must be at least 3 characters</string>
+    <string name="str_return">)) ?: return</string>
+    <string name="enter_a_complete_street_address__min_5_c">Enter a complete street address (min 5 chars)</string>
+    <string name="enter_a_valid_city_name">Enter a valid city name</string>
+    <string name="enter_valid_pakistani_number_e_g__030012">Enter valid Pakistani number e.g. 03001234567</string>
+    <string name="home">Home</string>
+    <string name="district">District</string>
+    <string name="city_tehsil">City Tehsil</string>
+    <string name="replace">).replace(</string>
+    <string name="please_fix_the_errors_above_before_placi">Please fix the errors above before placing your order.</string>
+    <string name="please_enter_a_valid_16_digit_card_numbe">Please enter a valid 16-digit card number.</string>
+    <string name="s_3d_secure_required_but_url_missing">3D Secure required but URL missing.</string>
+    <string name="invalid_order_data">Invalid order data.</string>
+    <string name="city">City *</string>
+    <string name="postalcode">; postalCode =</string>
+    <string name="streeterror">; streetError =</string>
+    <string name="cityerror">; cityError =</string>
+    <string name="phoneerror">; phoneError =</string>
+    <string name="could_not_fetch_address">Could not fetch address.</string>
+    <string name="full_name">Full Name *</string>
+    <string name="postal">Postal *</string>
+    <string name="country">Country *</string>
+    <string name="phone">Phone *</string>
+    <string name="s_03001234567">03001234567</string>
+    <string name="phone_number">Phone Number *</string>
+    <string name="tax__0">Tax (0%)</string>
+    <string name="pkr_0">PKR 0</string>
+    <string name="paypal">PayPal</string>
+    <string name="fast___secure_checkout">Fast &amp; secure checkout</string>
+    <string name="optstring">).optString(</string>
+    <string name="s_2fa">2FA</string>
+    <string name="enter_your_2fa_code_below">Enter your 2FA code below.</string>
+    <string name="e65100">#E65100</string>
+    <string name="google_login_unavailable">Google login unavailable.</string>
+    <string name="markethub">MarketHub</string>
+    <string name="system">System</string>
+    <string name="orderid__string">, orderId: String =</string>
+    <string name="carttotal__string">, cartTotal: String =</string>
+    <string name="could_not_load_vouchers">Could not load vouchers.</string>
+    <string name="row">_row</string>
+    <string name="sp">_sp</string>
+    <string name="ali_seller">Ali Seller</string>
+    <string name="order_placed">Order Placed</string>
+    <string name="enter_all_6_digits">Enter all 6 digits.</string>
+    <string name="english">English</string>
+    <string name="fran_ais">Français</string>
+    <string name="deutsch">Deutsch</string>
+    <string name="espa_ol">Español</string>
+    <string name="t_rk_e">Türkçe</string>
+    <string name="melayu">Melayu</string>
+    <string name="password_must_be_8__characters">Password must be 8+ characters.</string>
+    <string name="passwords_don_t_match">Passwords don\'t match.</string>
+    <string name="password__8__chars__uppercase__digit___s">Password: 8+ chars, uppercase, digit &amp; special char.</string>
+    <string name="enter_the_reset_token_from_your_email">Enter the reset token from your email.</string>
+    <string name="password_must_be_under_128_characters">Password must be under 128 characters.</string>
+    <string name="reset_failed__check_your_token">Reset failed. Check your token.</string>
+    <string name="avg_rating">-avg_rating</string>
+    <string name="selectedsort___if__ordering">; selectedSort = if (ordering ==</string>
+    <string name="selectedcat___null__minprice">; selectedCat = null; minPrice =</string>
+    <string name="maxprice">; maxPrice =</string>
+    <string name="ordering">; ordering =</string>
+</resources>

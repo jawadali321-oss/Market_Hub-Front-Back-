@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="products">مصنوعات</string>
+    <string name="d_optstring">)، d.optString(</string>
+    <string name="c_optboolean">)، c.optBoolan(</string>
+    <string name="s_99">99+</string>
+    <string name="home___living">گھر اور رہائش</string>
+    <string name="mobile_phones">موبائل فونز</string>
+    <string name="s_2e7d32">#2E7D32</string>
+    <string name="s_66bb6a">#66BB6A</string>
+    <string name="s_283593">#283593</string>
+    <string name="s_5c6bc0">#5C6BC0</string>
+    <string name="s_4e342e">#4E342E</string>
+    <string name="s_8d6e63">#8D6E63</string>
+    <string name="new_user">نیا صارف</string>
+    <string name="s_0_00">0.00</string>
+    <string name="none">کوئی نہیں۔</string>
+    <string name="promoerror">; promoError =</string>
+    <string name="image">[تصویر]</string>
+    <string name="jpg">.jpg</string>
+    <string name="png">.png</string>
+    <string name="jpeg">.jpeg</string>
+    <string name="val_lastmessagetime__string">, val lastMessageTime: String =</string>
+    <string name="photo">📷 تصویر</string>
+    <string name="product">پروڈکٹ</string>
+    <string name="order">آرڈر</string>
+    <string name="name_must_be_at_least_3_characters">نام کم از کم 3 حروف کا ہونا چاہیے۔</string>
+    <string name="str_return">))؟: واپسی</string>
+    <string name="enter_a_complete_street_address__min_5_c">گلی کا مکمل پتہ درج کریں (کم سے کم 5 حروف)</string>
+    <string name="enter_a_valid_city_name">شہر کا ایک درست نام درج کریں۔</string>
+    <string name="enter_valid_pakistani_number_e_g__030012">درست پاکستانی نمبر درج کریں جیسے 03001234567</string>
+    <string name="home">گھر</string>
+    <string name="district">ضلع</string>
+    <string name="city_tehsil">تحصیل سٹی</string>
+    <string name="replace">.replace(</string>
+    <string name="please_fix_the_errors_above_before_placi">براہ کرم اپنا آرڈر دینے سے پہلے اوپر کی غلطیوں کو ٹھیک کریں۔</string>
+    <string name="please_enter_a_valid_16_digit_card_numbe">براہ کرم ایک درست 16 ہندسوں والا کارڈ نمبر درج کریں۔</string>
+    <string name="s_3d_secure_required_but_url_missing">3D محفوظ درکار ہے لیکن URL غائب ہے۔</string>
+    <string name="invalid_order_data">غلط آرڈر ڈیٹا۔</string>
+    <string name="city">شہر*</string>
+    <string name="postalcode">; پوسٹل کوڈ =</string>
+    <string name="streeterror">; سڑک کی خرابی =</string>
+    <string name="cityerror">; شہر کی خرابی =</string>
+    <string name="phoneerror">; فون کی خرابی =</string>
+    <string name="could_not_fetch_address">پتہ نہیں لا سکا۔</string>
+    <string name="full_name">پورا نام*</string>
+    <string name="postal">ڈاک*</string>
+    <string name="country">ملک*</string>
+    <string name="phone">فون *</string>
+    <string name="s_03001234567">03001234567</string>
+    <string name="phone_number">فون نمبر*</string>
+    <string name="tax__0">ٹیکس (0%)</string>
+    <string name="pkr_0">PKR 0</string>
+    <string name="paypal">پے پال</string>
+    <string name="fast___secure_checkout">تیز اور محفوظ چیک آؤٹ</string>
+    <string name="optstring">.optString(</string>
+    <string name="s_2fa">2FA</string>
+    <string name="enter_your_2fa_code_below">ذیل میں اپنا 2FA کوڈ درج کریں۔</string>
+    <string name="e65100">#E65100</string>
+    <string name="google_login_unavailable">گوگل لاگ ان دستیاب نہیں ہے۔</string>
+    <string name="markethub">مارکیٹ ہب</string>
+    <string name="system">سسٹم</string>
+    <string name="orderid__string">, orderId: String =</string>
+    <string name="carttotal__string">, cartTotal: String =</string>
+    <string name="could_not_load_vouchers">واؤچرز لوڈ نہیں ہو سکے۔</string>
+    <string name="row">قطار</string>
+    <string name="sp">_sp</string>
+    <string name="ali_seller">علی فروش</string>
+    <string name="order_placed">آرڈر دیا گیا۔</string>
+    <string name="enter_all_6_digits">تمام 6 ہندسے درج کریں۔</string>
+    <string name="english">انگریزی</string>
+    <string name="fran_ais">Français</string>
+    <string name="deutsch">ڈوئچ</string>
+    <string name="espa_ol">Español</string>
+    <string name="t_rk_e">Türkçe</string>
+    <string name="melayu">میلیو</string>
+    <string name="password_must_be_8__characters">پاس ورڈ 8+ حروف کا ہونا چاہیے۔</string>
+    <string name="passwords_don_t_match">پاس ورڈز مماثل نہیں ہیں۔</string>
+    <string name="password__8__chars__uppercase__digit___s">پاس ورڈ: 8+ حروف، بڑے، ہندسے اور خصوصی چار۔</string>
+    <string name="enter_the_reset_token_from_your_email">اپنے ای میل سے ری سیٹ ٹوکن درج کریں۔</string>
+    <string name="password_must_be_under_128_characters">پاس ورڈ 128 حروف سے کم ہونا چاہیے۔</string>
+    <string name="reset_failed__check_your_token">ری سیٹ ناکام ہو گیا۔ اپنا ٹوکن چیک کریں۔</string>
+    <string name="avg_rating">اوسط_درجہ بندی</string>
+    <string name="selectedsort___if__ordering">; منتخب کردہ ترتیب = اگر (آرڈرنگ ==</string>
+    <string name="selectedcat___null__minprice">; SelectedCat = null؛ کم سے کم قیمت =</string>
+    <string name="maxprice">; زیادہ سے زیادہ قیمت =</string>
+    <string name="ordering">; آرڈر کرنا =</string>
+</resources>

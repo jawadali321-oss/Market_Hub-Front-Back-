@@ -1,0 +1,350 @@
+package com.example.onboardingui.ui.screens
+import com.example.onboardingui.network.AccessibilityManager
+import com.example.onboardingui.ui.theme.AppTheme
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import coil.compose.AsyncImage
+import com.example.onboardingui.model.NotificationItem
+import com.example.onboardingui.network.TokenManager
+import kotlinx.coroutines.launch
+import org.json.JSONObject
+import java.net.HttpURLConnection
+import java.net.URL
+import java.text.SimpleDateFormat
+import java.util.*
+private val C_BG      @androidx.compose.runtime.Composable get() = AppTheme.colors.backgroundPrimary
+private val C_SURFACE @androidx.compose.runtime.Composable get() = AppTheme.colors.backgroundCard
+private val C_ON_BG   @androidx.compose.runtime.Composable get() = AppTheme.colors.textPrimary
+private val C_GRAY    @androidx.compose.runtime.Composable get() = AppTheme.colors.textHint
+private val C_DIVIDER @androidx.compose.runtime.Composable get() = AppTheme.colors.divider
+private val C_ERROR   @androidx.compose.runtime.Composable get() = AppTheme.colors.errorColor
+
+
+
+@androidx.compose.runtime.Composable
+private fun primaryColor() = AppTheme.colors.accentColor
+
+
+
+
+private val BASE_URL    = "https://rinsing-corsage-astonish.ngrok-free.dev"
+
+private data class NStyle(
+    val icon: ImageVector,
+    val iconBg: Color,
+    val iconTint: Color,
+    val accent: Color,
+    val tab: String,
+    val action: String? = null
+)
+
+private fun nStyle(type: String?): NStyle = when (type) {
+    "ORDER_PLACED"       -> NStyle(Icons.Filled.ShoppingBag,         Color(0xFFDEEAFF), Color(0xFF1565C0), Color(0xFF1565C0), "Orders", "View Order")
+    "ORDER_CONFIRMED"    -> NStyle(Icons.Filled.CheckCircle,          Color(0xFFD6F5E3), Color(0xFF1B5E20), Color(0xFF1B5E20), "Orders", "View Order")
+    "ORDER_SHIPPED"      -> NStyle(Icons.Filled.LocalShipping,        Color(0xFFEDE7F6), Color(0xFF6A1B9A), Color(0xFF6A1B9A), "Orders", "Track Order")
+    "ORDER_DELIVERED"    -> NStyle(Icons.Filled.Inventory,            Color(0xFFD6F5E3), Color(0xFF1B5E20), Color(0xFF1B5E20), "Orders", "View Order")
+    "ORDER_CANCELLED"    -> NStyle(Icons.Filled.Cancel,               Color(0xFFFFE5E5), Color(0xFFB71C1C), Color(0xFFB71C1C), "Orders")
+    "RETURN_REQUESTED"   -> NStyle(Icons.Filled.AssignmentReturn,     Color(0xFFFFF0E0), Color(0xFFE65100), Color(0xFFE65100), "Orders", "View Return")
+    "REFUND_PROCESSED"   -> NStyle(Icons.Filled.AccountBalanceWallet, Color(0xFFD0F5F0), Color(0xFF004D40), Color(0xFF00695C), "Orders", "View Order")
+    "LOW_STOCK_ALERT"    -> NStyle(Icons.Filled.Warning,              Color(0xFFFFF0E0), Color(0xFFE65100), Color(0xFFE65100), "System")
+    "PAYOUT_PROCESSED"   -> NStyle(Icons.Filled.Payments,             Color(0xFFD0F5F0), Color(0xFF004D40), Color(0xFF00695C), "System")
+    "KYC_APPROVED"       -> NStyle(Icons.Filled.VerifiedUser,         Color(0xFFD6F5E3), Color(0xFF1B5E20), Color(0xFF1B5E20), "System")
+    "KYC_REJECTED"       -> NStyle(Icons.Filled.GppBad,               Color(0xFFFFE5E5), Color(0xFFB71C1C), Color(0xFFB71C1C), "System")
+    "REVIEW_REPLY"       -> NStyle(Icons.Filled.Reviews,              Color(0xFFDEEAFF), Color(0xFF1565C0), Color(0xFF1565C0), "System", "View Review")
+    "PROMO_ANNOUNCEMENT" -> NStyle(Icons.Filled.LocalOffer,           Color(0xFFFFE4F0), Color(0xFF880E4F), Color(0xFFAD1457), "Promos")
+    else                 -> NStyle(Icons.Filled.Notifications,        Color(0xFFF0F0F0), Color(0xFF757575), Color(0xFF9E9E9E), "System")
+}
+
+private fun fmtTime(iso: String): String {
+    return try {
+        val fmts = listOf("yyyy-MM-dd'T'HH:mm:ss.SSSSSS'Z'","yyyy-MM-dd'T'HH:mm:ss'Z'","yyyy-MM-dd'T'HH:mm:ss.SSS'Z'")
+        var d: Date? = null
+        for (f in fmts) { try { val s = SimpleDateFormat(f, Locale.getDefault()).also { it.timeZone = TimeZone.getTimeZone("UTC") }; d = s.parse(iso); if (d != null) break } catch (_: Exception) {} }
+        if (d == null) return iso
+        val diff = (Date().time - d.time) / 1000
+        when {
+            diff < 60      -> "Just now"
+            diff < 3600    -> "${diff/60}m ago"
+            diff < 86400   -> "${diff/3600}h ago"
+            diff < 172800  -> "Yesterday"
+            diff < 604800  -> "${diff/86400}d ago"
+            else           -> "Last week"
+        }
+    } catch (_: Exception) { iso }
+}
+
+private suspend fun fetchNotifs(token: String): Pair<List<NotificationItem>, Int> =
+    kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+        try {
+            val c = URL("$BASE_URL/api/v1/notifications/").openConnection() as HttpURLConnection
+            c.setRequestProperty("Authorization", "Bearer $token")
+            c.connectTimeout = 8000; c.readTimeout = 8000
+            val code = c.responseCode
+            if (code == 200) {
+                val j = JSONObject(c.inputStream.bufferedReader().readText())
+                val d = j.optJSONObject("data")
+                val arr = d?.optJSONArray("items")
+                val list = mutableListOf<NotificationItem>()
+                if (arr != null) for (i in 0 until arr.length()) {
+                    val o = arr.getJSONObject(i)
+                    list.add(NotificationItem(o.optInt("id"), o.optString("type"), o.optString("title"), o.optString("body"), o.optBoolean("is_read", false), o.optString("deep_link"), o.optString("image_url").takeIf { it.isNotEmpty() }, o.optString("created_at")))
+                }
+                Pair(list, d?.optInt("unread_count", 0) ?: 0)
+            } else Pair(emptyList(), 0)
+        } catch (_: Exception) { Pair(emptyList(), 0) }
+    }
+
+private suspend fun markAll(token: String) = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+    try { val c = URL("$BASE_URL/api/v1/notifications/read-all/").openConnection() as HttpURLConnection; c.requestMethod="POST"; c.setRequestProperty("Authorization","Bearer $token"); c.setRequestProperty("Content-Type","application/json"); c.doOutput=true; c.outputStream.write("{}".toByteArray()); c.responseCode } catch (_: Exception) { -1 }
+}
+
+private suspend fun markOne(token: String, id: Int) = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+    try { val c = URL("$BASE_URL/api/v1/notifications/$id/read/").openConnection() as HttpURLConnection; c.requestMethod="PATCH"; c.setRequestProperty("Authorization","Bearer $token"); c.setRequestProperty("Content-Type","application/json"); c.doOutput=true; c.outputStream.write("{}".toByteArray()); c.responseCode } catch (_: Exception) { -1 }
+}
+
+@Composable
+fun NotificationsScreen(
+    onBack: () -> Unit = {}, onLogout: () -> Unit = {}, onSuccess: () -> Unit = {},
+    onSaved: () -> Unit = {}, onProductClick: (String) -> Unit = {}, onOrderClick: (String) -> Unit = {},
+    onAddProduct: () -> Unit = {}, onKycClick: () -> Unit = {}, onTrackOrder: (String) -> Unit = {},
+    onContinueShopping: () -> Unit = {}, onCheckout: (String) -> Unit = {}, onAddToCart: () -> Unit = {},
+    onBuyNow: () -> Unit = {}, onOrderPlaced: (String) -> Unit = {},
+    productId: String = "", orderId: String = "", cartTotal: String = ""
+) {
+    val scope = rememberCoroutineScope()
+    val token = remember { TokenManager.getToken() ?: "" }
+    var notifs  by remember { mutableStateOf<List<NotificationItem>>(emptyList()) }
+    var unread  by remember { mutableStateOf(0) }
+    var loading by remember { mutableStateOf(true) }
+    var refreshing by remember { mutableStateOf(false) }
+    var tab     by remember { mutableStateOf("All") }
+    val tabs = listOf("All", "Orders", "Promos", "System")
+
+    LaunchedEffect(token) {
+        loading = true
+        val (l, u) = fetchNotifs(token)
+        notifs = l; unread = u; loading = false
+    }
+
+    suspend fun doRefresh() {
+        refreshing = true
+        val (l, u) = fetchNotifs(token)
+        notifs = l; unread = u
+        refreshing = false
+    }
+
+    val filtered = if (tab == "All") notifs else notifs.filter { nStyle(it.type).tab == tab }
+
+    Column(Modifier.fillMaxSize().background(Color(0xFFF5F5F5))) {
+        // ── Top Bar ──
+        androidx.compose.foundation.layout.Box(
+            Modifier.fillMaxWidth()
+                .background(androidx.compose.ui.graphics.Brush.horizontalGradient(
+                    listOf(Color(0xFFBF360C), Color(0xFFE65100), Color(0xFFFFE0B2))))
+                .statusBarsPadding()
+                .padding(horizontal = 4.dp, vertical = 8.dp)
+        ) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                IconButton(onClick = onBack) {
+                    Icon(Icons.Filled.ArrowBack, null, tint = Color.White)
+                }
+                Text("Notifications", fontWeight = FontWeight.Bold,
+                    fontSize = (20f * AccessibilityManager.fontSizeMultiplier).sp,
+                    color = Color.White, modifier = Modifier.weight(1f))
+                if (unread > 0) {
+                    Text(
+                        "Mark all read",
+                        color = Color.White, fontSize = (13f * AccessibilityManager.fontSizeMultiplier).sp,
+                        fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.clickable {
+                            scope.launch { markAll(token); notifs = notifs.map { it.copy(isRead = true) }; unread = 0 }
+                        }.padding(end = 8.dp)
+                    )
+                }
+            }
+        }
+
+        // ── Tabs ──
+        Row(
+            Modifier.fillMaxWidth().background(Color.White)
+                .padding(horizontal = 12.dp, vertical = 0.dp)
+        ) {
+            tabs.forEach { t ->
+                val selected = tab == t
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .clickable { tab = t }
+                        .padding(vertical = 10.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Text(
+                        t,
+                        fontSize = (13f * AccessibilityManager.fontSizeMultiplier).sp,
+                        fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
+                        color = if (selected) Color(0xFFE65100) else AppTheme.colors.textHint
+                    )
+                    Spacer(Modifier.height(6.dp))
+                    Box(
+                        Modifier.fillMaxWidth(0.6f).height(2.dp)
+                            .background(if (selected) Color(0xFFE65100) else Color.Transparent, RoundedCornerShape(1.dp))
+                    )
+                }
+            }
+        }
+
+        Divider(color = Color(0xFFE8E8E8))
+
+        // ── List ──
+        if (loading) {
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                CircularProgressIndicator(color = Color(0xFFE65100), strokeWidth = 2.dp)
+            }
+        } else if (filtered.isEmpty()) {
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Icon(Icons.Filled.NotificationsNone, null, Modifier.size(72.dp), tint = Color(0xFFCCCCCC))
+                    Text("No notifications here", color = AppTheme.colors.textHint, fontSize = (15f * AccessibilityManager.fontSizeMultiplier).sp)
+                }
+            }
+        } else {
+            @OptIn(ExperimentalMaterial3Api::class)
+            PullToRefreshBox(
+                isRefreshing = refreshing,
+                onRefresh = { scope.launch { doRefresh() } },
+                modifier = Modifier.fillMaxSize()
+            ) {
+            LazyColumn(
+                Modifier.fillMaxSize(),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+                contentPadding = PaddingValues(12.dp)
+            ) {
+                items(filtered, key = { it.id }) { n ->
+                    NCard(
+                        n = n,
+                        onOrderClick = onOrderClick,
+                        onTrackOrder = onTrackOrder,
+                        onOfferClick = onContinueShopping,
+                        onTap = {
+                        if (!n.isRead) scope.launch {
+                            markOne(token, n.id)
+                            notifs = notifs.map { if (it.id == n.id) it.copy(isRead = true) else it }
+                            unread = maxOf(0, unread - 1)
+                        }
+                    })
+                }
+            }
+            }
+        }
+    }
+}
+
+@Composable
+private fun NCard(n: NotificationItem, onTap: () -> Unit, onOrderClick: (String) -> Unit = {}, onTrackOrder: (String) -> Unit = {}, onOfferClick: () -> Unit = {}) {
+    val s = nStyle(n.type)
+    val isPromo = n.type == "PROMO_ANNOUNCEMENT" && !n.imageUrl.isNullOrEmpty()
+    val deepLink = n.deepLink ?: ""
+    val oid = when {
+        deepLink.contains("/track") -> deepLink.substringAfterLast("orders/").substringBefore("/track")
+        deepLink.contains("orders/") -> deepLink.substringAfterLast("orders/").substringBefore("/").trimEnd('/')
+        else -> ""
+    }
+    val orderTypes = listOf("ORDER_PLACED","ORDER_CONFIRMED","ORDER_SHIPPED","ORDER_DELIVERED","ORDER_CANCELLED","RETURN_REQUESTED","REFUND_PROCESSED","REVIEW_REPLY")
+
+    Card(
+        modifier = Modifier.fillMaxWidth().clickable {
+            onTap()
+            when (n.type) {
+                "ORDER_SHIPPED" -> onTrackOrder(oid)
+                "ORDER_PLACED","ORDER_CONFIRMED","ORDER_DELIVERED",
+                "ORDER_CANCELLED","RETURN_REQUESTED","REFUND_PROCESSED","REVIEW_REPLY" -> onOrderClick(oid)
+                "PROMO_ANNOUNCEMENT" -> onOfferClick()
+            }
+        },
+        shape = RoundedCornerShape(12.dp),
+        colors = CardDefaults.cardColors(containerColor = Color.White),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+    ) {
+        if (isPromo) {
+            Box(Modifier.fillMaxWidth().height(190.dp)) {
+                AsyncImage(n.imageUrl, null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+                Box(Modifier.fillMaxSize().background(Color(0x88000000)))
+                Column(Modifier.align(Alignment.BottomStart).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(n.title ?: "", color = Color.White, fontWeight = FontWeight.Bold, fontSize = (20f * AccessibilityManager.fontSizeMultiplier).sp)
+                    Text(n.body ?: "", color = Color.White.copy(alpha = 0.9f), fontSize = (13f * AccessibilityManager.fontSizeMultiplier).sp, maxLines = 2)
+                    Surface(shape = RoundedCornerShape(20.dp), color = Color.White, modifier = Modifier.clickable { onTap(); onOfferClick() }) {
+                        Text("Claim Now", color = Color(0xFFE65100), fontWeight = FontWeight.Bold, fontSize = (13f * AccessibilityManager.fontSizeMultiplier).sp, modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp))
+                    }
+                }
+                Text(fmtTime(n.createdAt), color = Color.White.copy(0.85f), fontSize = (11f * AccessibilityManager.fontSizeMultiplier).sp, modifier = Modifier.align(Alignment.TopEnd).padding(12.dp))
+            }
+        } else {
+            Row(Modifier.fillMaxWidth()) {
+                // Left accent bar
+                Box(
+                    Modifier.width(4.dp).fillMaxHeight()
+                        .background(if (!n.isRead) s.accent else Color.Transparent)
+                )
+                Row(Modifier.weight(1f).padding(12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.Top) {
+                    Box(Modifier.size(44.dp).clip(CircleShape).background(s.iconBg), contentAlignment = Alignment.Center) {
+                        Icon(s.icon, null, tint = s.iconTint, modifier = Modifier.size(22.dp))
+                    }
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.Top) {
+                            Text(n.title ?: "", fontWeight = if (!n.isRead) FontWeight.Bold else FontWeight.Medium, fontSize = (14f * AccessibilityManager.fontSizeMultiplier).sp, color = AppTheme.colors.textPrimary, modifier = Modifier.weight(1f).padding(end = 8.dp), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                                Text(fmtTime(n.createdAt), fontSize = (11f * AccessibilityManager.fontSizeMultiplier).sp, color = AppTheme.colors.textHint)
+                                if (!n.isRead) Box(Modifier.size(8.dp).clip(CircleShape).background(Color(0xFFE65100)))
+                            }
+                        }
+                        Text(n.body ?: "", fontSize = (13f * AccessibilityManager.fontSizeMultiplier).sp, color = AppTheme.colors.textHint, maxLines = 3, overflow = TextOverflow.Ellipsis, lineHeight = 19.sp)
+                        if (oid.isNotEmpty() && n.type in orderTypes) {
+                            Text("Order #${oid.takeLast(8).uppercase()}", fontSize = (11f * AccessibilityManager.fontSizeMultiplier).sp, color = Color(0xFFBBBBBB), fontWeight = FontWeight.Medium)
+                        }
+                        s.action?.let { actionLabel ->
+                            Text(
+                                actionLabel,
+                                color = Color(0xFFE65100),
+                                fontSize = (13f * AccessibilityManager.fontSizeMultiplier).sp,
+                                fontWeight = FontWeight.SemiBold,
+                                modifier = Modifier.clickable {
+                                    onTap()
+                                    when (actionLabel) {
+                                        "Track Order" -> onTrackOrder(oid)
+                                        "View Order","View Return","View Review" -> onOrderClick(oid)
+                                    }
+                                }
+                            )
+                        }
+                        if (!n.imageUrl.isNullOrEmpty()) {
+                            Spacer(Modifier.height(4.dp))
+                            AsyncImage(n.imageUrl, null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxWidth().height(120.dp).clip(RoundedCornerShape(8.dp)))
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
